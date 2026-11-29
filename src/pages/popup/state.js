@@ -1,7 +1,7 @@
 import { copyText } from '../../shared/clipboard.js';
 import { quoteSnippet } from '../../shared/exchange.js';
 import { updateAnnotation } from '../../shared/store.js';
-import { displayAddress } from '../../shared/url.js';
+import { annotationMatches } from '../../shared/search.js';
 import { confirmAndDelete } from '../components/actions.js';
 import { annotationCard } from '../components/card.js';
 
@@ -43,9 +43,7 @@ export function setEditing(editing) {
 }
 
 export function matches(annotation, page) {
-  if (!state.query) return true;
-  const q = state.query;
-  return [annotation.quote?.exact, annotation.note, page.title, displayAddress(page.url)].some((v) => v?.toLowerCase().includes(q));
+  return annotationMatches(state.query, annotation, page);
 }
 
 export function card(annotation, page, extra) {

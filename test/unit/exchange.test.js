@@ -32,10 +32,11 @@ const annotation = (id, extra = {}) => ({
 const page = (url, annotations, extra = {}) => ({ url, title: 'Title', updatedAt: 5, annotations, ...extra });
 
 test('backup round-trips and drops device-local fields', () => {
-  const pages = [page('https://a.com/', [annotation('1', { lostAt: 9, position: { start: 0, end: 7 } })], { note: 'n', noteUpdatedAt: 3 })];
+  const pages = [page('https://a.com/', [annotation('1', { lostAt: 9, lostAck: 9, position: { start: 0, end: 7 } })], { note: 'n', noteUpdatedAt: 3 })];
   const { pages: parsed } = parseBackup(JSON.stringify(createBackup(pages, { now: 0 })));
   assert.equal(parsed.length, 1);
   assert.equal(parsed[0].annotations[0].lostAt, undefined);
+  assert.equal(parsed[0].annotations[0].lostAck, undefined);
   assert.deepEqual(parsed[0].annotations[0].position, { start: 0, end: 7 });
   assert.equal(parsed[0].note, 'n');
 });
@@ -270,7 +271,6 @@ test('a backup can carry the settings, and only well-formed ones come back', () 
   assert.equal(parseBackup(JSON.stringify({ ...createBackup([], { now: 0 }), settings: { highlightStyle: 'neon' } })).settings, null);
 });
 
-
 test('the formula note is only needed when some cell would get the apostrophe', () => {
   assert.equal(hasFormulaText(sampleGroups()), false);
   assert.equal(hasFormulaText([{ page: page('https://a.com/', []), annotations: [annotation('1', { quote: { exact: '=SUM(A1)' } })] }]), true);
@@ -287,4 +287,10 @@ test('timestamps out of the date range fall back, and "auto" site rules are not 
   assert.equal(pages[0].updatedAt, 5);
   assert.equal(pages[0].annotations[0].createdAt, 5);
   assert.deepEqual(settings, { siteRules: { 'b.com': 'always' } });
+});
+
+test('backup keeps the original quote of a re-pinned note', () => {
+  const pages = [page('https://a.com/', [annotation('1', { originalQuote: 'old words' })])];
+  const { pages: parsed } = parseBackup(JSON.stringify(createBackup(pages, { now: 0 })));
+  assert.equal(parsed[0].annotations[0].originalQuote, 'old words');
 });

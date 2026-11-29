@@ -1,4 +1,5 @@
 import { h } from './dom.js';
+import { hitRanges } from './search.js';
 
 const MAX_URL = 2000;
 const SAFE_HREF = /^(https?:|mailto:)/i;
@@ -134,21 +135,18 @@ export function renderMarkdown(text) {
 
 export function highlightHits(root, query) {
   if (!query) return;
-  const needle = query.toLowerCase();
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   const nodes = [];
   for (let node = walker.nextNode(); node; node = walker.nextNode()) nodes.push(node);
   for (const node of nodes) {
-    const haystack = node.data.toLowerCase();
-    if (haystack.length !== node.data.length) continue;
-    let at = haystack.indexOf(needle);
-    if (at === -1) continue;
+    const ranges = hitRanges(node.data, query);
+    if (!ranges.length) continue;
     const parts = [];
     let last = 0;
-    for (; at !== -1; at = haystack.indexOf(needle, last)) {
-      if (at > last) parts.push(node.data.slice(last, at));
-      parts.push(h('span', { class: 'hit' }, node.data.slice(at, at + needle.length)));
-      last = at + needle.length;
+    for (const [start, end] of ranges) {
+      if (start > last) parts.push(node.data.slice(last, start));
+      parts.push(h('span', { class: 'hit' }, node.data.slice(start, end)));
+      last = end;
     }
     if (last < node.data.length) parts.push(node.data.slice(last));
     node.replaceWith(...parts);

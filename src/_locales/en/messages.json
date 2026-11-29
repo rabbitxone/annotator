@@ -311,7 +311,7 @@
     }
   },
   "panelOrphansHint": {
-    "message": "Select the new text and click “Pin to selection”."
+    "message": "Select the new text and pin the note to it."
   },
   "pageNoteLabel": {
     "message": "Page note"
@@ -430,10 +430,7 @@
     }
   },
   "whatsNewShort": {
-    "message": "Security fixes."
-  },
-  "whatsNewSecurity": {
-    "message": "Security fixes: safer note editing, import and export, and handling of links and page icons."
+    "message": "Better search and lost-note handling."
   },
   "whatsNewDismiss": {
     "message": "Got it"
@@ -1121,5 +1118,47 @@
   },
   "confirmOpenNetworkAction": {
     "message": "Open anyway"
+  },
+  "actionKeepLost": {
+    "message": "Keep as is"
+  },
+  "panelDeleteConfirm": {
+    "message": "Click again to delete"
+  },
+  "lostCardText": {
+    "message": "Text not found on the page"
+  },
+  "popoverPinLost": {
+    "message": "Or pin a lost note to this text instead"
+  },
+  "lostPinTitle": {
+    "message": "Pin a lost note here"
+  },
+  "lostPinTextOne": {
+    "message": "This note can't be found on the page any more. Pin it to the text you just selected? The new empty note will be removed."
+  },
+  "lostPinTextMany": {
+    "message": "Some notes can't be found on the page any more. Choose the one to pin to the text you just selected. The new empty note will be removed."
+  },
+  "lostPinSelected": {
+    "message": "Selected text"
+  },
+  "lostPinPick": {
+    "message": "Lost notes"
+  },
+  "lostPinConfirm": {
+    "message": "Pin here"
+  },
+  "whatsNewItem1": {
+    "message": "Search finds notes in the whole archive: it ignores diacritics, matches several words at once and also looks in page notes."
+  },
+  "whatsNewItem2": {
+    "message": "Notes whose text changed are re-matched automatically when the new wording is close enough."
+  },
+  "whatsNewItem3": {
+    "message": "Notes that could not be matched are kept and clearly marked: pin them to new text, keep them as they are, or delete them."
+  },
+  "cardOriginalLabel": {
+    "message": "Originally:"
   }
 }

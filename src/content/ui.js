@@ -97,6 +97,7 @@ export function createUi(handlers) {
   let host = null;
   let shadow = null;
   let current = null;
+  const dismissedLost = new Set();
 
   function ensureHost() {
     if (host?.isConnected) return;
@@ -313,6 +314,21 @@ export function createUi(handlers) {
     render();
   }
 
+  function lostStrip(count, onOpen, onDismiss) {
+    return h(
+      'div',
+      { class: 'lost-strip' },
+      h(
+        'button',
+        { class: 'lost-strip-open', type: 'button', onclick: onOpen },
+        icon('pin', { size: 14 }),
+        h('span', null, t('popoverPinLost')),
+        count > 1 && h('span', { class: 'lost-count' }, String(count)),
+      ),
+      h('button', { class: 'icon-btn lost-strip-close', type: 'button', title: t('actionClose'), 'aria-label': t('actionClose'), onclick: onDismiss }, icon('close', { size: 14 })),
+    );
+  }
+
   function showToolbar(getRect) {
     const categories = getCategories();
     const noteKeyTaken = !!categoryForKey(categories, 'n');
@@ -354,9 +370,21 @@ export function createUi(handlers) {
   function openPopover(annotation, getRect, { focus = false } = {}) {
     let color = annotation.color;
     const original = annotation.note || '';
+    const lost = [...(handlers.getLostNotes?.() ?? [])].sort((a, b) => !!a.lostAck - !!b.lostAck);
+    const offerLost = lost.length > 0 && !original.trim() && Date.now() - annotation.createdAt < 120000 && !dismissedLost.has(annotation.id);
+    let strip = null;
+    let typed = false;
+    let guideOpen = false;
+    const syncStrip = () => {
+      if (strip) strip.hidden = typed || guideOpen;
+    };
 
     const note = createFrameEditor({
       value: original,
+      onInput: (text) => {
+        typed = !!text.trim();
+        syncStrip();
+      },
       onResize: () => reposition(),
       onSubmit: () => !confirmation() && close({ save: true }),
       onEscape: () => handleKey({ key: 'Escape' }),
@@ -398,8 +426,8 @@ export function createUi(handlers) {
       const shut = { height: '0px', opacity: 0, paddingTop: '0px', paddingBottom: '0px', borderBottomWidth: '0px' };
       const full = { height: `${height}px`, opacity: 1 };
       const motion = categoryMenu.animate(open ? [shut, full] : [full, shut], {
-        duration: open ? 220 : 160,
-        easing: open ? 'cubic-bezier(0.16, 1, 0.3, 1)' : 'ease-in',
+        duration: 260,
+        easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
       });
       const follow = () => {
         reposition();
@@ -466,7 +494,13 @@ export function createUi(handlers) {
       icon('copy', { size: 16 }),
     );
 
-    const md = markdownHelp({ onToggle: () => reposition() });
+    const md = markdownHelp({
+      onToggle: (open) => {
+        guideOpen = open;
+        syncStrip();
+      },
+      onFrame: () => reposition(),
+    });
 
     const quote = h(
       'div',
@@ -475,6 +509,19 @@ export function createUi(handlers) {
     );
 
     renderSwatches();
+
+    strip = offerLost
+      ? lostStrip(
+        lost.length,
+        () => openLostSheet(),
+        () => {
+          dismissedLost.add(annotation.id);
+          strip.remove();
+          strip = null;
+          reposition();
+        },
+      )
+      : null;
 
     const edited = annotation.updatedAt - annotation.createdAt > 1000;
     const box = h(
@@ -534,6 +581,7 @@ export function createUi(handlers) {
           ),
         ),
       ),
+      strip,
     );
     const el = h(
       'div',
@@ -543,6 +591,151 @@ export function createUi(handlers) {
     );
 
     const confirmation = () => box.querySelector('.confirm:not([data-closing])');
+    const lostSheet = () => box.querySelector('.lost-sheet');
+
+    let sliding = false;
+    function slide(dir, { leaving, entering, from, to, done, exit = 180, delay = 0, duration = 260 }) {
+      sliding = true;
+      let motions;
+      try {
+        motions = [
+          box.animate([{ height: `${from}px` }, { height: `${to}px` }], { duration, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }),
+          ...leaving.map((el) => el.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${-dir * 20}px)` }], { duration: exit, easing: 'ease-out', fill: 'forwards' })),
+          ...entering.map((el) => el.animate([{ opacity: 0, transform: `translateX(${dir * 20}px)` }, { opacity: 1, transform: 'none' }], { duration, delay, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' })),
+        ];
+      } catch {
+        done();
+        sliding = false;
+        return Promise.resolve();
+      }
+      const follow = () => {
+        reposition();
+        if (motions[0].playState === 'running') requestAnimationFrame(follow);
+      };
+      requestAnimationFrame(follow);
+      return motions[0].finished.catch(() => { }).then(() => {
+        done();
+        for (const motion of motions) motion.cancel();
+        reposition();
+        sliding = false;
+      });
+    }
+
+    const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function openLostSheet() {
+      if (lostSheet() || confirmation()) return;
+      let chosen = lost.length === 1 ? lost[0].id : null;
+      const pin = h(
+        'button',
+        {
+          class: 'btn-primary',
+          type: 'button',
+          disabled: !chosen,
+          onclick: () => {
+            if (!chosen) return;
+            close();
+            handlers.onPinLostToNew(chosen, annotation.id);
+          },
+        },
+        t('lostPinConfirm'),
+      );
+      const rows = lost.map((a) => {
+        const el = h(
+          'button',
+          {
+            class: 'lost-row',
+            type: 'button',
+            role: 'radio',
+            'aria-checked': String(a.id === chosen),
+            style: { '--swatch': colorById(a.color).swatch },
+            onclick: () => {
+              chosen = a.id;
+              for (const row of rows) row.el.setAttribute('aria-checked', String(row.id === chosen));
+              pin.disabled = false;
+            },
+          },
+          h('span', { class: 'lost-radio' }),
+          h(
+            'span',
+            { class: 'lost-row-text' },
+            h('span', { class: 'lost-row-quote' }, a.quote?.exact ?? ''),
+            a.note?.trim() && h('span', { class: 'lost-row-note' }, a.note.trim()),
+          ),
+        );
+        return { id: a.id, el };
+      });
+      const sheet = h(
+        'div',
+        { class: 'lost-sheet', role: 'dialog', 'aria-label': t('lostPinTitle') },
+        h(
+          'div',
+          { class: 'lost-sheet-head' },
+          h('button', { class: 'icon-btn', type: 'button', title: t('actionBack'), 'aria-label': t('actionBack'), onclick: () => closeLostSheet() }, icon('back', { size: 16 })),
+          h('span', { class: 'lost-sheet-title' }, t('lostPinTitle')),
+        ),
+        h(
+          'div',
+          { class: 'lost-sheet-body' },
+          h('p', { class: 'lost-sheet-text' }, t(lost.length === 1 ? 'lostPinTextOne' : 'lostPinTextMany')),
+          h('div', { class: 'lost-sheet-label' }, t('lostPinSelected')),
+          h('div', { class: 'quote', style: { '--swatch': colorById(color).swatch } }, annotation.quote?.exact ?? ''),
+          h('div', { class: 'lost-sheet-label' }, t('lostPinPick')),
+          h('div', { class: 'lost-rows', role: 'radiogroup' }, rows.map((r) => r.el)),
+        ),
+        h(
+          'div',
+          { class: 'lost-sheet-foot' },
+          pin,
+        ),
+      );
+      const originals = Array.from(box.children);
+      const wasHidden = originals.map((child) => child.hidden);
+      sheet.restore = () => originals.forEach((child, i) => (child.hidden = wasHidden[i]));
+      const focus = () => (rows.length === 1 ? pin : rows[0].el).focus();
+      const hideOriginals = () => originals.forEach((child) => (child.hidden = true));
+
+      if (still()) {
+        hideOriginals();
+        box.append(sheet);
+        reposition();
+        return focus();
+      }
+      const from = box.offsetHeight;
+      const borders = from - box.clientHeight;
+      sheet.dataset.overlay = '';
+      box.append(sheet);
+      const to = sheet.offsetHeight + borders;
+      slide(1, {
+        leaving: originals.filter((child) => !child.hidden),
+        entering: [sheet],
+        from,
+        to,
+        done: () => {
+          hideOriginals();
+          delete sheet.dataset.overlay;
+        },
+      }).then(focus);
+    }
+
+    function closeLostSheet() {
+      const sheet = lostSheet();
+      if (!sheet || sliding) return;
+      if (still()) {
+        sheet.restore();
+        sheet.remove();
+        reposition();
+        return note.focus();
+      }
+      const from = box.offsetHeight;
+      sheet.dataset.overlay = '';
+      const before = new Set(Array.from(box.children).filter((child) => !child.hidden));
+      sheet.restore();
+      const entering = Array.from(box.children).filter((child) => child !== sheet && !child.hidden && !before.has(child));
+      const to = box.offsetHeight;
+      sheet.style.background = 'transparent';
+      slide(-1, { leaving: [sheet], entering, from, to, exit: 100, delay: 50, done: () => sheet.remove() }).then(() => note.focus());
+    }
 
     function askToDelete() {
       if (confirmation()) return;
@@ -589,11 +782,12 @@ export function createUi(handlers) {
     function handleKey(e) {
       if (e.key === 'Escape') {
         if (confirmation()) stopAsking();
+        else if (lostSheet()) closeLostSheet();
         else if (menuOpen) setMenu(false);
         else close();
         return true;
       }
-      if (confirmation() || e.repeat) return false;
+      if (confirmation() || lostSheet() || e.repeat) return false;
       const focused = shadow.activeElement;
       if (focused && (focused.isContentEditable || focused.matches('input, textarea, select'))) return false;
       const key = pressedKey(e);
@@ -605,7 +799,7 @@ export function createUi(handlers) {
     }
 
     el.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !confirmation()) {
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !confirmation() && !lostSheet()) {
         e.preventDefault();
         close({ save: true });
       }

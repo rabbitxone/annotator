@@ -39,6 +39,7 @@ function demoStore() {
       touch(url, title).note = note;
     },
     setLost: async () => { },
+    keepLost: async () => { },
   };
 }
 

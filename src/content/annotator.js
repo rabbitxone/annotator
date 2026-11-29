@@ -9,7 +9,7 @@ import { needsFavicon } from '../shared/favicon.js';
 import { siteRuleOf } from '../shared/store.js';
 import { normalizeUrl, siteKey } from '../shared/url.js';
 import { uuid } from '../shared/uuid.js';
-import { buildIndex, describeRange, resolve, UI_HOST_TAG } from './anchoring.js';
+import { buildIndex, describeRange, resolve, resolveFuzzy, UI_HOST_TAG } from './anchoring.js';
 import { collectSignals, isAppLike, isSelectionAnnotatable } from './context.js';
 import {
   applyHighlightStyle,
@@ -44,6 +44,7 @@ export function startAnnotator(env) {
     ensureMigrated,
     getPage,
     getSettings,
+    keepLost,
     onStoreChange,
     reanchorAnnotation,
     setLost,
@@ -63,8 +64,10 @@ export function startAnnotator(env) {
   const anchors = new Map();
   const orphans = new Set();
   const unsaved = new Set();
+  const saving = new Map();
   let styleApplied = false;
   let orphanRetries = 0;
+  const fuzzyTried = new Set();
   let lastCount = 0;
   let shutDown = false;
 
@@ -76,6 +79,8 @@ export function startAnnotator(env) {
   const ui = createUi({
     onHighlight: (color) => createFromSelection(color, false),
     onHighlightWithNote: () => createFromSelection(defaultColor(), true),
+    getLostNotes: () => annotations.filter((a) => orphans.has(a.id) && !unsaved.has(a.id)),
+    onPinLostToNew: (lostId, newId) => pinLostToNew(lostId, newId),
     onColorChange: (id, color) => {
       setColor(anchors.get(id) ?? [], color);
       const a = annotations.find((x) => x.id === id);
@@ -111,6 +116,16 @@ export function startAnnotator(env) {
         openEditor(id, { focus: false });
       },
       onReanchor: (id) => reanchor(id),
+      onKeep: (id) => {
+        const a = annotations.find((x) => x.id === id);
+        if (a) a.lostAck = Date.now();
+        keepLost(pageUrl, [id]).catch(logSaveError);
+        refreshPanel();
+      },
+      onDelete: (id) => {
+        removeLocal([id]);
+        deleteAnnotations(pageUrl, [id]).catch(logSaveError);
+      },
       onPageNoteSave: (note) => {
         if (!pageUrl) return;
         pageNote = note;
@@ -213,6 +228,38 @@ export function startAnnotator(env) {
     refreshPanel();
   }
 
+  function applySelector(annotation, selector) {
+    if (annotation.quote?.exact && annotation.quote.exact !== selector.quote.exact) annotation.originalQuote ??= annotation.quote.exact;
+    Object.assign(annotation, selector);
+    delete annotation.lostAt;
+    delete annotation.lostAck;
+  }
+
+  function rematchOrphans(url) {
+    const todo = annotations.filter((a) => orphans.has(a.id) && !unsaved.has(a.id) && !fuzzyTried.has(a.id));
+    if (!todo.length) return;
+    let rescued = false;
+    withoutObserver(() => {
+      const index = buildIndex();
+      for (const annotation of todo) {
+        fuzzyTried.add(annotation.id);
+        const hit = resolveFuzzy(index, annotation);
+        const marks = hit ? wrapRange(hit.rawStart, hit.rawEnd, annotation) : [];
+        if (!hit || marks.length === 0) continue;
+        anchors.set(annotation.id, marks);
+        orphans.delete(annotation.id);
+        applySelector(annotation, hit.selector);
+        reanchorAnnotation(url, annotation.id, hit.selector).catch(logSaveError);
+        rescued = true;
+      }
+      if (rescued) refreshTones(allMarks());
+    });
+    if (rescued) {
+      reportCount();
+      refreshPanel();
+    }
+  }
+
   let lostTimer = null;
   let loadedAt = Date.now();
   function syncLost() {
@@ -221,10 +268,11 @@ export function startAnnotator(env) {
     if (found.length) setLost(url, found, false).catch(() => { });
 
     clearTimeout(lostTimer);
-    if (!annotations.some((a) => !a.lostAt && orphans.has(a.id))) return;
+    if (!annotations.some((a) => orphans.has(a.id) && (!a.lostAt || !fuzzyTried.has(a.id)))) return;
     lostTimer = setTimeout(
       () => {
         if (!checkAlive() || pageUrl !== url) return;
+        rematchOrphans(url);
         const lost = annotations.filter((a) => !a.lostAt && orphans.has(a.id) && !unsaved.has(a.id)).map((a) => a.id);
         if (lost.length) setLost(url, lost, true).catch(() => { });
       },
@@ -270,6 +318,7 @@ export function startAnnotator(env) {
   async function loadPage() {
     pageUrl = address();
     orphanRetries = 0;
+    fuzzyTried.clear();
     loadedAt = Date.now();
     if (!pageUrl) {
       panel.close();
@@ -296,6 +345,7 @@ export function startAnnotator(env) {
     });
     anchors.clear();
     orphans.clear();
+    fuzzyTried.clear();
     annotations = [];
   }
 
@@ -343,13 +393,17 @@ export function startAnnotator(env) {
     window.getSelection()?.removeAllRanges();
     ui.close();
     unsaved.add(created.id);
-    addAnnotation(pageUrl, pageTitle(), created)
+    const save = addAnnotation(pageUrl, pageTitle(), created)
       .then((saved) => queueMicrotask(() => requestFavicon(saved)))
       .catch((err) => {
         logSaveError(err);
         removeLocal([created.id]);
       })
-      .finally(() => unsaved.delete(created.id));
+      .finally(() => {
+        unsaved.delete(created.id);
+        saving.delete(created.id);
+      });
+    saving.set(created.id, save);
     reportCount();
     refreshPanel();
     if (withNote) openEditor(created.id, { focus: true });
@@ -374,8 +428,7 @@ export function startAnnotator(env) {
       anchors.set(id, marks);
       orphans.delete(id);
       selector = described.selector;
-      Object.assign(annotation, selector);
-      delete annotation.lostAt;
+      applySelector(annotation, selector);
       flash(marks);
     });
     if (!selector) return { ok: false, reason: 'no-selection' };
@@ -385,6 +438,25 @@ export function startAnnotator(env) {
     reanchorAnnotation(pageUrl, id, selector).catch(logSaveError);
     refreshPanel();
     return { ok: true };
+  }
+
+  function pinLostToNew(lostId, newId) {
+    const lost = annotations.find((a) => a.id === lostId);
+    const fresh = annotations.find((a) => a.id === newId);
+    if (!lost || !fresh || !pageUrl || fresh.note?.trim()) return;
+    const url = pageUrl;
+    const selector = { quote: fresh.quote, position: fresh.position };
+
+    ui.close();
+    removeLocal([newId]);
+    applySelector(lost, selector);
+    anchorPending();
+    const marks = anchors.get(lostId);
+    if (marks?.length) flash(marks);
+
+    (saving.get(newId) ?? Promise.resolve())
+      .then(() => Promise.all([deleteAnnotations(url, [newId]), reanchorAnnotation(url, lostId, selector)]))
+      .catch(logSaveError);
   }
 
   function openEditor(id, options) {

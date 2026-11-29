@@ -1,5 +1,5 @@
 import { CONTEXT_LENGTH } from '../shared/constants.js';
-import { describeQuote, findQuote, normalizeWithMap } from './anchoring-core.js';
+import { describeQuote, findQuote, findQuoteFuzzy, normalizeWithMap } from './anchoring-core.js';
 
 const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE', 'TEXTAREA', 'SELECT', 'OPTION', 'IFRAME', 'SVG']);
 
@@ -78,4 +78,12 @@ export function describeRange(index, range) {
 export function resolve(index, annotation) {
   const hit = findQuote(index.text, annotation.quote || {}, annotation.position);
   return hit && normToRaw(index, hit.start, hit.end);
+}
+
+export function resolveFuzzy(index, annotation) {
+  const hit = findQuoteFuzzy(index.text, annotation.quote || {}, annotation.position);
+  if (!hit) return null;
+  const selector = describeQuote(index.text, hit.start, hit.end, CONTEXT_LENGTH);
+  const raw = normToRaw(index, selector.position.start, selector.position.end);
+  return raw && { ...raw, selector };
 }

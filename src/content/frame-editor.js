@@ -23,7 +23,7 @@ export function createFrameEditor({
   const src = `${api.runtime.getURL('editor.html')}#${token}`;
   const iframe = document.createElement('iframe');
   iframe.className = `note-frame in-${variant}`;
-  iframe.title = label;
+  iframe.setAttribute('aria-label', label);
   iframe.setAttribute('allowtransparency', 'true');
   iframe.src = src;
 

@@ -139,10 +139,12 @@ export function reanchorAnnotation(url, id, selector) {
   return mutatePage(url, (page) => {
     const target = page.annotations.find((a) => a.id === id);
     if (!target) return null;
+    if (target.quote?.exact && target.quote.exact !== selector.quote.exact) target.originalQuote ??= target.quote.exact;
     target.quote = selector.quote;
     target.position = selector.position;
     target.updatedAt = Date.now();
     delete target.lostAt;
+    delete target.lostAck;
     return page;
   });
 }
@@ -156,7 +158,27 @@ export function setLost(url, ids, lost) {
       for (const a of page.annotations) {
         if (!wanted.has(a.id) || !!a.lostAt === lost) continue;
         if (lost) a.lostAt = Date.now();
-        else delete a.lostAt;
+        else {
+          delete a.lostAt;
+          delete a.lostAck;
+        }
+        changed = true;
+      }
+      return changed ? page : null;
+    },
+    { touch: false },
+  );
+}
+
+export function keepLost(url, ids) {
+  const wanted = new Set(ids);
+  return mutatePage(
+    url,
+    (page) => {
+      let changed = false;
+      for (const a of page.annotations) {
+        if (!wanted.has(a.id) || a.lostAck) continue;
+        a.lostAck = Date.now();
         changed = true;
       }
       return changed ? page : null;

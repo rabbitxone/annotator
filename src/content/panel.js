@@ -132,11 +132,40 @@ export function createPanel({ shadowRoot, handlers }) {
     );
   }
 
+  function deleteButton(annotation) {
+    const resting = () => [icon('delete', { size: 14 })];
+    const button = h(
+      'button',
+      {
+        class: 'btn-outline btn-xs btn-delete',
+        type: 'button',
+        title: t('actionDelete'),
+        'aria-label': t('actionDelete'),
+        onclick: () => {
+          if (button.dataset.armed !== undefined) {
+            handlers.onDelete(annotation.id);
+            return;
+          }
+          button.dataset.armed = '';
+          button.replaceChildren(icon('delete', { size: 14 }), t('panelDeleteConfirm'));
+          setTimeout(() => {
+            if (!button.isConnected) return;
+            delete button.dataset.armed;
+            button.replaceChildren(...resting());
+          }, 3000);
+        },
+      },
+      ...resting(),
+    );
+    return button;
+  }
+
   function orphanItem(annotation, hint) {
+    const kept = !!annotation.lostAck;
     const pin = h(
       'button',
       {
-        class: 'btn-outline btn-xs',
+        class: 'btn-outline btn-xs btn-pin',
         type: 'button',
         onclick: () => {
           const result = handlers.onReanchor(annotation.id);
@@ -150,9 +179,25 @@ export function createPanel({ shadowRoot, handlers }) {
     );
     return h(
       'li',
-      { class: 'panel-item orphan', style: { '--swatch': colorById(annotation.color).swatch } },
+      { class: ['panel-item', 'orphan', kept && 'kept'], style: { '--swatch': colorById(annotation.color).swatch } },
       itemBody(annotation),
-      h('div', { class: 'panel-item-actions' }, pin),
+      h(
+        'div',
+        { class: ['panel-item-actions', kept && 'plain'] },
+        pin,
+        !kept &&
+        h(
+          'button',
+          {
+            class: 'btn-outline btn-xs',
+            type: 'button',
+            onclick: () => handlers.onKeep(annotation.id),
+          },
+          t('actionKeepLost'),
+        ),
+        !kept && h('span', { class: 'panel-item-spacer' }),
+        !kept && deleteButton(annotation),
+      ),
     );
   }
 

@@ -8,6 +8,23 @@ let highlightSheet = null;
 
 const NO_WRAP_PARENTS = new Set(['TABLE', 'THEAD', 'TBODY', 'TFOOT', 'TR', 'UL', 'OL', 'DL', 'SELECT', 'COLGROUP']);
 
+function ring(color, width, edge) {
+  const w = width;
+  const shadows = [`0 -${w}px 0 0 ${color}`, `0 ${w}px 0 0 ${color}`];
+  if (edge !== 'last' && edge !== 'mid') shadows.push(`-${w}px 0 0 0 ${color}`, `-${w}px -${w}px 0 0 ${color}`, `-${w}px ${w}px 0 0 ${color}`);
+  if (edge !== 'first' && edge !== 'mid') shadows.push(`${w}px 0 0 0 ${color}`, `${w}px -${w}px 0 0 ${color}`, `${w}px ${w}px 0 0 ${color}`);
+  return `box-shadow: ${shadows.join(', ')} !important;`;
+}
+
+function ringRules(selector, color, width) {
+  return [
+    `${selector} { ${ring(color, width, 'mid')} }`,
+    `${selector}[data-mark-first] { ${ring(color, width, 'first')} }`,
+    `${selector}[data-mark-last] { ${ring(color, width, 'last')} }`,
+    `${selector}[data-mark-first][data-mark-last] { ${ring(color, width, 'only')} }`,
+  ];
+}
+
 export function highlightCss(style, categories = getCategories()) {
   const rules = [
     `
@@ -39,10 +56,10 @@ ${MARK_TAG} {
         : `${light} { background-color: ${c.fill} !important; }\n${dark} { background-color: ${c.fillDark} !important; }`,
     );
     rules.push(
-      `${light}[data-annotator-active] { box-shadow: 0 0 0 2px ${withAlpha(c.swatch, 0.75)} !important; }`,
-      `${dark}[data-annotator-active] { box-shadow: 0 0 0 2px ${withAlpha(c.swatchDark, 0.8)} !important; }`,
-      `${light}[data-annotator-flash] { box-shadow: 0 0 0 4px ${withAlpha(c.swatch, 0.5)} !important; }`,
-      `${dark}[data-annotator-flash] { box-shadow: 0 0 0 4px ${withAlpha(c.swatchDark, 0.55)} !important; }`,
+      ...ringRules(`${light}[data-annotator-active]`, withAlpha(c.swatch, 0.75), 2),
+      ...ringRules(`${dark}[data-annotator-active]`, withAlpha(c.swatchDark, 0.8), 2),
+      ...ringRules(`${light}[data-annotator-flash]`, withAlpha(c.swatch, 0.5), 4),
+      ...ringRules(`${dark}[data-annotator-flash]`, withAlpha(c.swatchDark, 0.55), 4),
     );
   }
   return rules.join('\n');
@@ -79,6 +96,8 @@ export function wrapRange(rawStart, rawEnd, annotation, root = document.body) {
     mark.append(target);
     marks.push(mark);
   }
+  marks[0]?.setAttribute('data-mark-first', '');
+  marks.at(-1)?.setAttribute('data-mark-last', '');
   return marks;
 }
 

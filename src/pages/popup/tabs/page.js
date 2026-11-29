@@ -1,7 +1,7 @@
 import { api } from '../../../shared/api.js';
 import { mayBeBlockedFile } from '../../../shared/file-access.js';
 import { t } from '../../../shared/i18n.js';
-import { setPageNote } from '../../../shared/store.js';
+import { keepLost, setPageNote } from '../../../shared/store.js';
 import { isFileUrl } from '../../../shared/url.js';
 import { emptyState } from '../../components/empty-state.js';
 import { fileAccessNotice } from '../../components/file-access.js';
@@ -70,6 +70,12 @@ export function pageTab() {
         orphan: state.orphans.has(a.id),
         onGo: state.orphans.has(a.id) || state.inReader ? null : () => goToOnThisPage(a.id),
         onReanchor: () => reanchor(a.id),
+        dismissed: !!a.lostAck,
+        onKeep: () => {
+          a.lostAck = Date.now();
+          render();
+          keepLost(page.url, [a.id]).catch((err) => console.error('Annotator: saving failed', err));
+        },
       }),
     ),
   ];

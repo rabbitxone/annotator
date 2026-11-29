@@ -50,6 +50,8 @@ function cleanAnnotation(raw, now) {
   if (position(raw.position?.start) && position(raw.position?.end) && raw.position.start <= raw.position.end) {
     annotation.position = { start: raw.position.start, end: raw.position.end };
   }
+  const originalQuote = str(raw.originalQuote, IMPORT_LIMITS.quote);
+  if (originalQuote.trim()) annotation.originalQuote = originalQuote;
   return annotation;
 }
 
@@ -76,7 +78,7 @@ function cleanPage(raw, now) {
 
 function stripLocal(page) {
   const { annotations, favicon, ...rest } = page;
-  return { ...rest, annotations: annotations.map(({ lostAt, ...annotation }) => annotation) };
+  return { ...rest, annotations: annotations.map(({ lostAt, lostAck, ...annotation }) => annotation) };
 }
 
 const SITE_RULES = new Set(['never', 'always']);

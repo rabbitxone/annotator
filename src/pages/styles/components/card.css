@@ -107,8 +107,20 @@
   font-size: 12px;
 }
 
+.card-meta span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .card-meta .badge {
+  flex-shrink: 0;
   margin-left: 2px;
+}
+
+.card-meta .badge-icon {
+  width: 20px;
+  padding: 0;
 }
 
 .card-actions {
@@ -272,4 +284,52 @@
 
 .page-note-add .icon {
   color: var(--brand);
+}
+
+.card-lost {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid color-mix(in srgb, var(--warning) 40%, transparent);
+  border-radius: 10px;
+  background: var(--warning-bg);
+}
+
+.card-lost-text {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--warning);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 18px;
+}
+
+.card-lost-text .icon {
+  flex-shrink: 0;
+}
+
+.card-lost-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.card-original {
+  display: -webkit-box;
+  margin: -4px 0 0;
+  color: var(--subtle);
+  font-size: 12px;
+  line-height: 16px;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.card-original span {
+  margin-right: 4px;
+  font-weight: 600;
 }

@@ -311,7 +311,7 @@
     }
   },
   "panelOrphansHint": {
-    "message": "Zaznacz nowy tekst i kliknij „Przypnij do zaznaczenia”."
+    "message": "Zaznacz nowy tekst i przypnij do niego notatkę."
   },
   "pageNoteLabel": {
     "message": "Notatka do strony"
@@ -430,10 +430,7 @@
     }
   },
   "whatsNewShort": {
-    "message": "Poprawki bezpieczeństwa."
-  },
-  "whatsNewSecurity": {
-    "message": "Poprawki bezpieczeństwa: bezpieczniejsza edycja notatek, import i eksport oraz obsługa linków i ikon stron."
+    "message": "Lepsze wyszukiwanie i obsługa zagubionych notatek."
   },
   "whatsNewDismiss": {
     "message": "Rozumiem"
@@ -1169,5 +1166,47 @@
   },
   "confirmOpenNetworkAction": {
     "message": "Otwórz mimo to"
+  },
+  "actionKeepLost": {
+    "message": "Zostaw jak jest"
+  },
+  "panelDeleteConfirm": {
+    "message": "Kliknij ponownie, aby usunąć"
+  },
+  "lostCardText": {
+    "message": "Nie znaleziono tekstu na stronie"
+  },
+  "popoverPinLost": {
+    "message": "Albo przypnij tu zagubioną notatkę zamiast tej"
+  },
+  "lostPinTitle": {
+    "message": "Przypnij zagubioną notatkę tutaj"
+  },
+  "lostPinTextOne": {
+    "message": "Tej notatki nie ma już na stronie. Przypiąć do zaznaczonego tekstu? Nowa, pusta notatka zostanie usunięta."
+  },
+  "lostPinTextMany": {
+    "message": "Niektórych notatek nie ma już na stronie. Wybierz tę, którą przypiąć do właśnie zaznaczonego tekstu. Nowa, pusta notatka zostanie usunięta."
+  },
+  "lostPinSelected": {
+    "message": "Zaznaczony tekst"
+  },
+  "lostPinPick": {
+    "message": "Zagubione notatki"
+  },
+  "lostPinConfirm": {
+    "message": "Przypnij tutaj"
+  },
+  "whatsNewItem1": {
+    "message": "Wyszukiwanie przeszukuje całe archiwum: ignoruje polskie znaki, łączy kilka słów i uwzględnia notatki stron."
+  },
+  "whatsNewItem2": {
+    "message": "Notatki, których tekst się zmienił, są dopasowywane ponownie automatycznie, gdy nowe brzmienie jest wystarczająco podobne."
+  },
+  "whatsNewItem3": {
+    "message": "Notatki, których nie udało się dopasować, są zachowane i wyraźnie oznaczone: przypnij je do nowego tekstu, zostaw bez zmian albo usuń."
+  },
+  "cardOriginalLabel": {
+    "message": "Pierwotnie:"
   }
 }

@@ -1,5 +1,5 @@
 import { byTextPosition } from '../../shared/exchange.js';
-import { displayAddress } from '../../shared/url.js';
+import { annotationMatches } from '../../shared/search.js';
 
 export const PAGE_SIZE = 60;
 export const PAGES_PAGE_SIZE = 200;
@@ -62,8 +62,7 @@ export function scopeItems() {
 }
 
 export function matchesQuery({ annotation, page }) {
-  if (!state.query) return true;
-  return [annotation.quote?.exact, annotation.note, page.title, displayAddress(page.url)].some((v) => v?.toLowerCase().includes(state.query));
+  return annotationMatches(state.query, annotation, page);
 }
 
 export function filteredItems() {

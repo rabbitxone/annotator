@@ -2,13 +2,14 @@ import { colorById } from '../../../shared/constants.js';
 import { h } from '../../../shared/dom.js';
 import { formatNumber, plural, relativeTime, t } from '../../../shared/i18n.js';
 import { icon } from '../../../shared/icons.js';
+import { pageMatches } from '../../../shared/search.js';
 import { displayAddress, pageName, siteLabel } from '../../../shared/url.js';
 import { emptyState } from '../../components/empty-state.js';
 import { segmented } from '../../components/segmented.js';
 import { siteAvatar } from '../../components/site-avatar.js';
 import { moreButton, stopWatching, watchFooter } from '../load-more.js';
 import { pageHref } from '../router.js';
-import { $, matchesQuery, PAGES_PAGE_SIZE, render, setFilter, state } from '../state.js';
+import { $, PAGES_PAGE_SIZE, render, setFilter, state } from '../state.js';
 
 function renderFilters(count) {
   $('filters').replaceChildren(
@@ -92,12 +93,7 @@ function byDomain(pages) {
 export function pagesView() {
   stopWatching();
   const matching = state.pages
-    .filter(
-      (page) =>
-        !state.query ||
-        [page.title, displayAddress(page.url), page.note].some((v) => v?.toLowerCase().includes(state.query)) ||
-        page.annotations.some((a) => matchesQuery({ annotation: a, page })),
-    )
+    .filter((page) => pageMatches(state.query, page))
     .sort((a, b) => b.updatedAt - a.updatedAt);
   renderFilters(matching.length);
 

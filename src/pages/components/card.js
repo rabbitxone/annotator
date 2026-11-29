@@ -15,12 +15,14 @@ export function annotationCard(annotation, page, options) {
     goLabel = t('actionGoTo'),
     goIcon = 'target',
     orphan = !!annotation.lostAt,
+    dismissed = false,
     selectable = false,
     selected = false,
     query = '',
     onGo,
     onCopy,
     onReanchor,
+    onKeep,
     onSave,
     onDelete,
     onSelect,
@@ -68,6 +70,8 @@ export function annotationCard(annotation, page, options) {
   }
 
   function renderView() {
+    const lost = orphan && !dismissed && !!onReanchor;
+
     const deleteBtn = h(
       'button',
       { class: 'icon-btn danger', type: 'button', title: t('actionDelete'), 'aria-label': t('actionDelete'), onclick: () => onDelete?.() },
@@ -99,7 +103,22 @@ export function annotationCard(annotation, page, options) {
         },
       }),
       quote(),
+      annotation.originalQuote &&
+      annotation.originalQuote !== annotation.quote?.exact &&
+      h('p', { class: 'card-original', title: annotation.originalQuote }, h('span', null, t('cardOriginalLabel')), annotation.originalQuote),
       annotation.note?.trim() && withHits(h('div', { class: 'card-note md' }, renderMarkdown(annotation.note))),
+      lost &&
+      h(
+        'div',
+        { class: 'card-lost' },
+        h('p', { class: 'card-lost-text', title: t('orphanHint') }, icon('alert', { size: 14 }), t('lostCardText')),
+        h(
+          'div',
+          { class: 'card-lost-actions' },
+          h('button', { class: 'btn btn-outline btn-sm', type: 'button', title: t('actionReanchorHint'), onclick: onReanchor }, icon('pin', { size: 14 }), t('actionReanchor')),
+          onKeep && h('button', { class: 'btn btn-ghost btn-sm', type: 'button', onclick: onKeep }, t('actionKeepLost')),
+        ),
+      ),
       h(
         'div',
         { class: 'card-foot' },
@@ -109,13 +128,17 @@ export function annotationCard(annotation, page, options) {
           icon('clock', { size: 14 }),
           h('span', null, relativeTime(when)),
           orphan &&
-          h('span', { class: 'badge badge-warning', title: t('orphanHint') }, icon('alert', { size: 12 }), t('orphanBadge')),
+          !lost &&
+          (onReanchor
+            ? h('span', { class: 'badge badge-warning badge-icon', title: `${t('orphanBadge')}. ${t('orphanHint')}`, 'aria-label': t('orphanBadge') }, icon('alert', { size: 12 }))
+            : h('span', { class: 'badge badge-warning', title: t('orphanHint') }, icon('alert', { size: 12 }), t('orphanBadge'))),
         ),
         h(
           'div',
           { class: 'card-actions' },
           orphan &&
           onReanchor &&
+          !lost &&
           h(
             'button',
             { class: 'icon-btn', type: 'button', title: t('actionReanchorHint'), 'aria-label': t('actionReanchor'), onclick: onReanchor },
