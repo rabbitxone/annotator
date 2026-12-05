@@ -5,6 +5,11 @@ const text = (value, max = 500) => (typeof value === 'string' ? value.slice(0, m
 const token = location.hash.slice(1);
 let port = null;
 
+const setTheme = (value) => {
+  if (value === 'light' || value === 'dark') document.documentElement.dataset.theme = value;
+};
+setTheme(new URLSearchParams(location.search).get('theme'));
+
 function start(opts) {
   document.body.classList.toggle('panel', opts?.variant === 'panel');
   const editor = createNoteEditor({
@@ -41,7 +46,8 @@ function start(opts) {
   });
 
   port.onmessage = ({ data }) => {
-    if (data?.type === 'value' && typeof data.value === 'string') editor.value = data.value.slice(0, MAX_NOTE_LENGTH);
+    if (data?.type === 'theme') setTheme(data.theme);
+    else if (data?.type === 'value' && typeof data.value === 'string') editor.value = data.value.slice(0, MAX_NOTE_LENGTH);
     else if (data?.type === 'focus') {
       editor.focus({ preventScroll: true });
       if (data.caret) editor.setCaret(editor.value.length);

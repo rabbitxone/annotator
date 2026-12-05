@@ -1,9 +1,6 @@
 @import '../../shared/tokens.css';
+@import '../../shared/scrollbar.css';
 @import '../../shared/note-editor.css';
-
-html {
-  color-scheme: light;
-}
 
 html,
 body {

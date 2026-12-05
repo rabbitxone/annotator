@@ -100,7 +100,7 @@
     "message": "Not found"
   },
   "orphanHint": {
-    "message": "The text changed or the page is still loading."
+    "message": "The text changed or the page is still loading"
   },
   "tabPage": {
     "message": "This page"
@@ -124,43 +124,76 @@
     "message": "Notes aren't available here"
   },
   "emptyUnsupportedText": {
-    "message": "Browser pages and extension stores can't be annotated."
+    "message": "Browser pages and extension stores can't be annotated"
   },
   "emptyPageTitle": {
     "message": "No notes on this page yet"
   },
   "emptyPageText": {
-    "message": "Select text and pick a color with the button at its end."
+    "message": "Select text to create a new annotation"
   },
   "emptySearchTitle": {
     "message": "Nothing found"
   },
   "emptySearchText": {
-    "message": "Try a different phrase or clear the filters."
+    "message": "Try a different phrase or clear the filters"
   },
   "emptyAllTitle": {
     "message": "Your notes will show up here"
   },
   "emptyAllText": {
-    "message": "Highlight text on any website to create your first note."
+    "message": "Highlight text on any website to create your first note"
   },
   "emptyPageGoneTitle": {
     "message": "No notes for this page"
   },
   "emptyPageGoneText": {
-    "message": "They may have been deleted."
+    "message": "They may have been deleted"
   },
   "settingToolbar": {
     "message": "Selection handle"
   },
   "settingToolbarHint": {
-    "message": "A button at the end of selected text."
+    "message": "A button at the end of selected text"
   },
   "settingPageIcons": {
     "message": "Page icons"
   },
   "settingPageIconsHint": {
-    "message": "Shows each site's icon in your lists, saved on this device from the page you have open. Turning this off deletes the saved icons."
+    "message": "Shows each site's icon in your lists, saved on this device from the page you have open. Turning this off deletes the saved icons"
+  },
+  "settingTheme": {
+    "message": "Theme"
+  },
+  "settingThemeHint": {
+    "message": "Look of all visual elements of Annotator"
+  },
+  "settingPageTheme": {
+    "message": "Windows on pages theme"
+  },
+  "settingPageThemeHint": {
+    "message": "Choose auto to match the theme of the page you are reading"
+  },
+  "settingSiteTheme": {
+    "message": "Windows on this site"
+  },
+  "settingSiteThemeHint": {
+    "message": "Overrides the setting above for this site only"
+  },
+  "siteThemeDefault": {
+    "message": "Default"
+  },
+  "themeSystem": {
+    "message": "System"
+  },
+  "themeLight": {
+    "message": "Light"
+  },
+  "themeDark": {
+    "message": "Dark"
+  },
+  "pageThemeAuto": {
+    "message": "Auto"
   },
   "settingStyle": {
     "message": "Highlight style"
@@ -175,31 +208,22 @@
     "message": "Default color"
   },
   "settingDefaultColorHint": {
-    "message": "For notes created from the menu."
+    "message": "Default category of newly created annotations"
   },
   "privacyTitle": {
-    "message": "Stored only on this device"
+    "message": "Your data is private"
   },
   "privacyText": {
-    "message": "Highlights and notes never leave your browser."
+    "message": "Highlights and notes are stored only on this device"
   },
   "navAll": {
     "message": "All notes"
   },
-  "navAllSubtitle": {
-    "message": "From all websites."
-  },
   "navPages": {
     "message": "Pages"
   },
-  "navPagesSubtitle": {
-    "message": "Every page with your highlights."
-  },
   "navSettings": {
     "message": "Settings"
-  },
-  "navSettingsSubtitle": {
-    "message": "Appearance, categories, shortcuts and data."
   },
   "filterLabel": {
     "message": "Filters"
@@ -231,7 +255,7 @@
     "message": "Appearance & behavior"
   },
   "aboutText": {
-    "message": "Open source, privacy-focused web annotations."
+    "message": "Open source, privacy-focused web annotations"
   },
   "aboutPrivacy": {
     "message": "Privacy policy"
@@ -249,7 +273,7 @@
     "message": "Delete this note?"
   },
   "confirmDeleteText": {
-    "message": "This can't be undone."
+    "message": "This can't be undone"
   },
   "settingSite": {
     "message": "Turn Annotator off on this site"
@@ -258,7 +282,7 @@
     "message": "Turn Annotator off on this site"
   },
   "settingSiteAppHint": {
-    "message": "Off by default in web apps."
+    "message": "Off by default in web app."
   },
   "cmd_highlight": {
     "message": "Highlight the selection"
@@ -300,7 +324,7 @@
     "message": "Copy all as Markdown"
   },
   "panelEmpty": {
-    "message": "No highlights yet."
+    "message": "No highlights yet"
   },
   "panelOrphansTitle": {
     "message": "Not found on the page ($V1$)",
@@ -311,7 +335,7 @@
     }
   },
   "panelOrphansHint": {
-    "message": "Select the new text and pin the note to it."
+    "message": "Select the new text and pin the note to it"
   },
   "pageNoteLabel": {
     "message": "Page note"
@@ -410,7 +434,7 @@
     "message": "Export and backup"
   },
   "dataBackupHint": {
-    "message": "JSON, Markdown or CSV. Only JSON can be imported."
+    "message": "JSON, Markdown or CSV. Only JSON can be imported"
   },
   "dataImport": {
     "message": "Import"
@@ -430,13 +454,13 @@
     }
   },
   "whatsNewShort": {
-    "message": "Better search and lost-note handling."
+    "message": "Dark theme."
   },
   "whatsNewDismiss": {
     "message": "Got it"
   },
   "readerViewHint": {
-    "message": "Highlights work on the original page, not in Reader View."
+    "message": "Highlights work on the original page, not in Reader View"
   },
   "actionExport": {
     "message": "Export"
@@ -474,7 +498,7 @@
     "message": "Nothing to export here"
   },
   "exportEmpty": {
-    "message": "Nothing to export."
+    "message": "Nothing to export"
   },
   "exportFormatLabel": {
     "message": "Format"
@@ -483,19 +507,19 @@
     "message": "JSON"
   },
   "exportJsonHint": {
-    "message": "Full backup with categories."
+    "message": "Full backup with categories"
   },
   "exportMarkdown": {
     "message": "Markdown"
   },
   "exportMarkdownHint": {
-    "message": "A readable document for notes apps and text editors."
+    "message": "A readable document for notes apps and text editors"
   },
   "exportCsv": {
     "message": "CSV"
   },
   "exportCsvHint": {
-    "message": "One row per highlight, for spreadsheets."
+    "message": "One row per highlight, for spreadsheets"
   },
   "exportReimportable": {
     "message": "Can be imported again"
@@ -519,10 +543,10 @@
     "message": "Semicolon ( ; )"
   },
   "exportSeparatorHint": {
-    "message": "Everything in one column in your spreadsheet? Pick the other one."
+    "message": "Everything in one column in your spreadsheet? Pick the other one"
   },
   "exportCsvFormulaHint": {
-    "message": "Text starting with = + - @ gets an apostrophe so it isn't run as a formula."
+    "message": "Text starting with = + - @ gets an apostrophe so it isn't run as a formula"
   },
   "exportAction": {
     "message": "Export"
@@ -600,7 +624,7 @@
     "message": "Annotator: allow access to local files"
   },
   "fileAccessText": {
-    "message": "Turn on “Allow access to file URLs” in Annotator's settings, then reload the page."
+    "message": "Turn on “Allow access to file URLs” in Annotator's settings, then reload the page"
   },
   "fileAccessOpen": {
     "message": "Open settings"
@@ -609,16 +633,16 @@
     "message": "Local files"
   },
   "settingFileAccessOn": {
-    "message": "Works on HTML files on your computer."
+    "message": "Works on HTML files on your computer"
   },
   "settingFileAccessOff": {
-    "message": "Turn on “Allow access to file URLs” in the extension's settings."
+    "message": "Turn on “Allow access to file URLs” in the extension's settings"
   },
   "fileAccessTextFirefox": {
-    "message": "In about:addons, open Annotator's “Permissions and data” tab, turn on “Access local files on your computer” (not “Run on sites with restrictions”) and reload the page."
+    "message": "In about:addons, open Annotator's “Permissions and data” tab, turn on “Access local files on your computer” (not “Run on sites with restrictions”) and reload the page"
   },
   "settingFileAccessOffFirefox": {
-    "message": "In about:addons, open Annotator's “Permissions and data” tab and turn on “Access local files on your computer” (not “Run on sites with restrictions”)."
+    "message": "In about:addons, open Annotator's “Permissions and data” tab and turn on “Access local files on your computer” (not “Run on sites with restrictions”)"
   },
   "fileAccessCopy": {
     "message": "Copy about:addons"
@@ -630,7 +654,7 @@
     "message": "PDFs can't be annotated"
   },
   "pdfText": {
-    "message": "The browser's PDF viewer is closed to extensions."
+    "message": "The browser's PDF viewer is closed to extensions"
   },
   "pdfBadge": {
     "message": "Annotator: PDFs can't be annotated"
@@ -648,7 +672,7 @@
     "message": "Moved your files?"
   },
   "dataRelocateHint": {
-    "message": "Point your notes at a new folder or address."
+    "message": "Point your notes at a new folder or address"
   },
   "dataRelocateAction": {
     "message": "Change location…"
@@ -657,7 +681,7 @@
     "message": "Update note locations"
   },
   "relocateIntro": {
-    "message": "A folder, network path or web address."
+    "message": "A folder, network path or web address"
   },
   "relocateFrom": {
     "message": "Old location"
@@ -666,7 +690,7 @@
     "message": "New location"
   },
   "relocateHint": {
-    "message": "Notes will move to the new location."
+    "message": "Notes will move to the new location"
   },
   "relocateInvalid": {
     "message": "That doesn't look like a folder, file or web address."
@@ -686,7 +710,7 @@
     }
   },
   "relocateMerge": {
-    "message": "$V1$ of them already have notes there; they'll be merged.",
+    "message": "$V1$ of them already have notes there; they'll be merged",
     "placeholders": {
       "v1": {
         "content": "$1"
@@ -694,7 +718,7 @@
     }
   },
   "relocateReminder": {
-    "message": "Files themselves aren't changed."
+    "message": "Files themselves aren't changed"
   },
   "relocateAction": {
     "message": "Move notes"
@@ -733,7 +757,7 @@
     "message": "Categories"
   },
   "categoriesIntro": {
-    "message": "Name colors after what you mark, e.g. “Sample size”. Exports use these names."
+    "message": "Name colors after what you mark, e.g. “Sample size”. Exports use these names"
   },
   "categoryName": {
     "message": "Name"
@@ -807,13 +831,13 @@
     "message": "Move notes to"
   },
   "categoryDeleteUnused": {
-    "message": "No notes use this category."
+    "message": "No notes use this category"
   },
   "settingQuickKeys": {
     "message": "Quick keys"
   },
   "settingQuickKeysHint": {
-    "message": "Select text and press a category's key to highlight it."
+    "message": "Select text and press a category's key to highlight it"
   },
   "toolbarMore": {
     "message": "More categories"
@@ -833,19 +857,19 @@
     }
   },
   "confirmDeleteUndoText": {
-    "message": "You can undo it right after."
+    "message": "You can undo it right after"
   },
   "categoryResetTitle": {
     "message": "Reset the built-in colors?"
   },
   "categoryResetText": {
-    "message": "Built-in names, colors and keys return to default. Your own categories stay."
+    "message": "Built-in names, colors and keys return to default. Your own categories stay"
   },
   "categoryResetAction": {
     "message": "Reset"
   },
   "settingSitePdf": {
-    "message": "This is a PDF: Annotator can't run here."
+    "message": "This is a PDF: Annotator can't run here"
   },
   "csvWholePage": {
     "message": "(whole page)"
@@ -854,7 +878,7 @@
     "message": "Include Annotator's settings"
   },
   "exportIncludeSettingsHint": {
-    "message": "Appearance, quick keys and site rules."
+    "message": "Appearance, quick keys and site rules"
   },
   "toastImportedSettings": {
     "message": "Settings restored."
@@ -866,7 +890,7 @@
     "message": "How to use Annotator"
   },
   "guideIntro": {
-    "message": "Highlight, take notes and find it all later. Everything stays on this device."
+    "message": "Highlight, take notes and find it all later. Everything stays on this device"
   },
   "guideTryTitle": {
     "message": "Try it here"
@@ -875,7 +899,7 @@
     "message": "Optional"
   },
   "guideTryHint": {
-    "message": "Nothing here is saved."
+    "message": "Nothing here is saved"
   },
   "guideTryReset": {
     "message": "Start over"
@@ -905,25 +929,25 @@
     "message": "Pick with keys"
   },
   "guideStepKeysText": {
-    "message": "In the color bar: 1–9 pick a category, / searches, N adds a note. With quick keys on, a category's key highlights right away."
+    "message": "In the color bar: 1–9 pick a category, / searches, N adds a note. With quick keys on, a category's key highlights right away"
   },
   "guideStepPanelTitle": {
     "message": "Side panel"
   },
   "guideStepPanelText": {
-    "message": "Page highlights in reading order, plus a note for the whole page."
+    "message": "Page highlights in reading order, plus a note for the whole page"
   },
   "guideStepCategoriesTitle": {
     "message": "Your own categories"
   },
   "guideStepCategoriesText": {
-    "message": "Settings → Categories: name colors, add more, assign keys."
+    "message": "Settings → Categories: name colors, add more, assign keys"
   },
   "guideStepAllTitle": {
     "message": "Everything in one place"
   },
   "guideStepAllText": {
-    "message": "Search, filter and export notes from every page."
+    "message": "Search, filter and export notes from every page"
   },
   "guideStepFilesTitle": {
     "message": "Files on your computer"
@@ -973,13 +997,13 @@
     "message": "Add several categories"
   },
   "categoryBulkIntro": {
-    "message": "One name per line. Existing names are skipped."
+    "message": "One name per line. Existing names are skipped"
   },
   "categoryBulkPlaceholder": {
     "message": "Sample size\nIntervention\nOutcome"
   },
   "categoryBulkHint": {
-    "message": "Nothing to add yet."
+    "message": "Nothing to add yet"
   },
   "categoryBulkCount": {
     "message": "To add: $V1$.",
@@ -1078,7 +1102,7 @@
     "message": "Apply settings from this file?"
   },
   "importSettingsText": {
-    "message": "The backup also changes these settings:\n$V1$\nYour notes are imported either way.",
+    "message": "The backup also changes these settings:\n$V1$\nYour notes are imported either way",
     "placeholders": {
       "v1": {
         "content": "$1"
@@ -1102,6 +1126,14 @@
       }
     }
   },
+  "importSiteThemes": {
+    "message": "Site themes: $V1$ sites",
+    "placeholders": {
+      "v1": {
+        "content": "$1"
+      }
+    }
+  },
   "toastImportTruncated": {
     "message": "Some data was skipped because the file exceeds the import limits."
   },
@@ -1109,7 +1141,7 @@
     "message": "Open a file on another computer?"
   },
   "confirmOpenNetworkText": {
-    "message": "This note belongs to $V1$. Opening it makes your computer connect to that server, which can reveal your Windows sign-in details if you do not trust it.",
+    "message": "This note belongs to $V1$. Opening it makes your computer connect to that server, which can reveal your Windows sign-in details if you do not trust it",
     "placeholders": {
       "v1": {
         "content": "$1"
@@ -1135,10 +1167,10 @@
     "message": "Pin a lost note here"
   },
   "lostPinTextOne": {
-    "message": "This note can't be found on the page any more. Pin it to the text you just selected? The new empty note will be removed."
+    "message": "This note can't be found on the page any more. Pin it to the text you just selected? The new empty note will be removed"
   },
   "lostPinTextMany": {
-    "message": "Some notes can't be found on the page any more. Choose the one to pin to the text you just selected. The new empty note will be removed."
+    "message": "Some notes can't be found on the page any more. Choose the one to pin to the text you just selected. The new empty note will be removed"
   },
   "lostPinSelected": {
     "message": "Selected text"
@@ -1150,13 +1182,7 @@
     "message": "Pin here"
   },
   "whatsNewItem1": {
-    "message": "Search finds notes in the whole archive: it ignores diacritics, matches several words at once and also looks in page notes."
-  },
-  "whatsNewItem2": {
-    "message": "Notes whose text changed are re-matched automatically when the new wording is close enough."
-  },
-  "whatsNewItem3": {
-    "message": "Notes that could not be matched are kept and clearly marked: pin them to new text, keep them as they are, or delete them."
+    "message": "Dark theme: choose it for the popup and the dashboard, and let the windows on pages match each page, or set it per site."
   },
   "cardOriginalLabel": {
     "message": "Originally:"

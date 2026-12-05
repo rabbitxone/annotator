@@ -40,7 +40,7 @@
 
 .notice-title {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
   min-width: 0;
   font-weight: 700;
@@ -48,6 +48,7 @@
 
 .notice-title .icon {
   flex-shrink: 0;
+  margin-top: 1px;
 }
 
 .notice-accent .notice-title {
@@ -97,6 +98,23 @@
   align-items: center;
   gap: 6px;
   margin-top: 2px;
+}
+
+.privacy-note {
+  gap: 4px;
+  padding: 9px 14px 10px;
+}
+
+.privacy-note .notice-head {
+  min-height: 18px;
+}
+
+.privacy-note .notice-title {
+  line-height: 18px;
+}
+
+.privacy-note .notice-title .icon {
+  margin-top: 1px;
 }
 
 .privacy-note .notice-text {

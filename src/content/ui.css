@@ -16,6 +16,14 @@
   box-sizing: border-box;
 }
 
+:host .layer {
+  color-scheme: light;
+}
+
+:host([data-annotator-theme='dark']) .layer {
+  color-scheme: dark;
+}
+
 .layer *,
 .layer *::before,
 .layer *::after {
@@ -167,6 +175,7 @@ button:focus-visible {
 
 .picker-list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1px;
   max-height: 232px;
   margin: 0;
@@ -375,7 +384,6 @@ button:focus-visible {
   padding: 0;
   border: 0;
   background: transparent;
-  color-scheme: light;
 }
 
 .note-editor {
@@ -556,6 +564,16 @@ button:focus-visible {
 
 .btn-danger:hover {
   background: var(--danger-hover);
+}
+
+:host([data-annotator-theme='dark']) .btn-danger {
+  border: 1px solid var(--danger-line);
+  background: var(--danger-fill);
+  color: var(--danger-ink);
+}
+
+:host([data-annotator-theme='dark']) .btn-danger:hover {
+  background: var(--danger-fill-hover);
 }
 
 .panel {

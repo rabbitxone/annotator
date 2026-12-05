@@ -2,6 +2,7 @@ import { api } from './api.js';
 import { DEFAULT_SETTINGS, PAGE_KEY_PREFIX, SCHEMA_VERSION } from './constants.js';
 import { mergePage } from './exchange.js';
 import { migrateLegacy } from './migrate.js';
+import { normalizePageTheme, normalizeSiteTheme, normalizeTheme } from './theme.js';
 
 const storage = () => api.storage.local;
 
@@ -300,6 +301,10 @@ function withDefaults(stored) {
   for (const key of Object.keys(DEFAULT_SETTINGS)) {
     if (stored && key in stored) settings[key] = stored[key];
   }
+  settings.theme = normalizeTheme(settings.theme);
+  settings.pageTheme = normalizePageTheme(settings.pageTheme);
+  const themes = settings.siteThemes;
+  settings.siteThemes = themes && typeof themes === 'object' && !Array.isArray(themes) ? themes : {};
   return settings;
 }
 
@@ -325,6 +330,14 @@ export async function setSiteRule(host, rule) {
   if (rule === 'always' || rule === 'never') next.set(host, rule);
   else next.delete(host);
   return updateSettings({ siteRules: Object.fromEntries(next) });
+}
+
+export async function setSiteTheme(host, theme) {
+  const { siteThemes } = await getSettings();
+  const next = new Map(Object.entries(siteThemes ?? {}));
+  if (normalizeSiteTheme(theme)) next.set(host, theme);
+  else next.delete(host);
+  return updateSettings({ siteThemes: Object.fromEntries(next) });
 }
 
 export function onStoreChange(listener) {

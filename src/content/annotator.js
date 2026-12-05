@@ -24,6 +24,8 @@ import {
   wrapRange,
 } from './highlighter.js';
 import { createPanel } from './panel.js';
+import { pageThemeFor } from '../shared/theme.js';
+import { themeFor } from './theme.js';
 import { createUi, pressedKey } from './ui.js';
 
 const logSaveError = (err) => console.error('Annotator: saving failed', err);
@@ -77,6 +79,7 @@ export function startAnnotator(env) {
   };
 
   const ui = createUi({
+    themeAt: (point) => themeFor(currentPageTheme(), panel.isOpen ? null : point),
     onHighlight: (color) => createFromSelection(color, false),
     onHighlightWithNote: () => createFromSelection(defaultColor(), true),
     getLostNotes: () => annotations.filter((a) => orphans.has(a.id) && !unsaved.has(a.id)),
@@ -169,6 +172,7 @@ export function startAnnotator(env) {
   function togglePanel() {
     if (!pageUrl) return;
     panel.update(panelModel());
+    ui.setTheme(themeFor(currentPageTheme()));
     panel.toggle();
   }
 
@@ -188,7 +192,9 @@ export function startAnnotator(env) {
   function scheduleTones() {
     clearTimeout(toneTimer);
     toneTimer = setTimeout(() => {
-      if (checkAlive()) refreshTones(allMarks());
+      if (!checkAlive()) return;
+      refreshTones(allMarks());
+      ui.refreshTheme();
     }, 250);
   }
 
@@ -496,6 +502,8 @@ export function startAnnotator(env) {
     return appLikeCache.value;
   }
 
+  const currentPageTheme = () => pageThemeFor(settings, siteKey(location.href));
+
   function siteRule() {
     return siteRuleOf(settings, siteKey(location.href));
   }
@@ -592,6 +600,7 @@ export function startAnnotator(env) {
       settings = nextSettings;
       applyCategories(settings);
       if (styleApplied) applyHighlightStyle(settings.highlightStyle);
+      ui.refreshTheme();
       if (['handle', 'toolbar', 'picker'].includes(ui.openKind) && (!settings.selectionToolbar || !siteEnabled())) ui.close();
       if (reportedEnabled !== null) reportEnabled(siteEnabled());
     }

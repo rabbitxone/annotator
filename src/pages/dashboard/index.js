@@ -3,6 +3,7 @@ import { h } from '../../shared/dom.js';
 import { applyI18n } from '../../shared/i18n.js';
 import { hydrateIcons } from '../../shared/icons.js';
 import { enter } from '../../shared/motion.js';
+import { followTheme } from '../../shared/page-theme.js';
 import { loadSupportPrompt } from '../../shared/support-prompt.js';
 import { installTooltips } from '../../shared/tooltip.js';
 import { ensureMigrated, getSettings, listPages, onStoreChange } from '../../shared/store.js';
@@ -130,4 +131,5 @@ async function init() {
   });
 }
 
+followTheme();
 init();

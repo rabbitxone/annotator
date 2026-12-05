@@ -78,6 +78,10 @@
 }
 
 
+:root[data-theme='dark'] .card-quote mark {
+  background: var(--fill-dark, var(--fill));
+}
+
 .card-note {
   position: relative;
   padding: 8px 12px 8px 12px;

@@ -4,6 +4,7 @@ import { h } from '../../shared/dom.js';
 import { fileAccessAllowed, fileAccessKeys } from '../../shared/file-access.js';
 import { applyI18n, t } from '../../shared/i18n.js';
 import { hydrateIcons, icon } from '../../shared/icons.js';
+import { followTheme } from '../../shared/page-theme.js';
 import { keysNode, shortcutNode } from '../../shared/keys.js';
 import * as store from '../../shared/store.js';
 import { installTooltips } from '../../shared/tooltip.js';
@@ -122,4 +123,5 @@ async function init() {
   document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && renderSteps());
 }
 
+followTheme();
 init();

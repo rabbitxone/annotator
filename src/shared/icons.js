@@ -38,6 +38,8 @@ import {
   CornerDownLeftIcon,
   FavouriteIcon,
   StarIcon,
+  Moon02Icon,
+  Sun03Icon,
 } from '@hugeicons/core-free-icons';
 
 // Apple's key symbols are too thin as font glyphs.
@@ -105,6 +107,8 @@ const ICONS = {
   tick: Tick02Icon,
   heart: FavouriteIcon,
   star: StarIcon,
+  moon: Moon02Icon,
+  sun: Sun03Icon,
 };
 
 const SVG_NS = 'http://www.w3.org/2000/svg';

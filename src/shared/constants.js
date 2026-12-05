@@ -28,8 +28,8 @@ export const COLORS = [
     emoji: '🔴',
     swatch: '#F43F5E',
     fill: 'rgba(244, 63, 94, 0.30)',
-    swatchDark: '#FB7185',
-    fillDark: 'rgba(244, 63, 94, 0.6)',
+    swatchDark: '#D95550',
+    fillDark: 'rgba(203, 73, 68, 0.55)',
   },
   {
     id: 'purple',
@@ -84,6 +84,9 @@ export const DEFAULT_SETTINGS = {
   categories: null,
   quickKeys: false,
   pageIcons: true,
+  theme: 'system',
+  pageTheme: 'auto',
+  siteThemes: {},
   siteRules: {},
 };
 

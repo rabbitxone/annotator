@@ -4,6 +4,7 @@ import { fileAccessAllowed } from '../../shared/file-access.js';
 import { applyI18n, t } from '../../shared/i18n.js';
 import { hydrateIcons } from '../../shared/icons.js';
 import { enter } from '../../shared/motion.js';
+import { followTheme } from '../../shared/page-theme.js';
 import { loadSupportPrompt } from '../../shared/support-prompt.js';
 import { ensureMigrated, getPage, getSettings, onStoreChange } from '../../shared/store.js';
 import { installTooltips } from '../../shared/tooltip.js';
@@ -137,4 +138,5 @@ async function init() {
   });
 }
 
+followTheme();
 init();

@@ -100,7 +100,7 @@
     "message": "Nie znaleziono"
   },
   "orphanHint": {
-    "message": "Tekst się zmienił albo strona jeszcze się ładuje."
+    "message": "Tekst się zmienił albo strona jeszcze się ładuje"
   },
   "tabPage": {
     "message": "Ta strona"
@@ -124,43 +124,76 @@
     "message": "Tutaj nie można robić notatek"
   },
   "emptyUnsupportedText": {
-    "message": "Stron przeglądarki i sklepów z rozszerzeniami nie da się oznaczać."
+    "message": "Stron przeglądarki i sklepów z rozszerzeniami nie da się oznaczać"
   },
   "emptyPageTitle": {
     "message": "Brak notatek na tej stronie"
   },
   "emptyPageText": {
-    "message": "Zaznacz tekst i wybierz kolor przyciskiem na jego końcu."
+    "message": "Zaznacz tekst, aby utworzyć nową adnotację"
   },
   "emptySearchTitle": {
     "message": "Nic nie znaleziono"
   },
   "emptySearchText": {
-    "message": "Spróbuj innej frazy albo wyczyść filtry."
+    "message": "Spróbuj innej frazy albo wyczyść filtry"
   },
   "emptyAllTitle": {
     "message": "Tutaj pojawią się Twoje notatki"
   },
   "emptyAllText": {
-    "message": "Zaznacz tekst na dowolnej stronie, aby utworzyć pierwszą notatkę."
+    "message": "Zaznacz tekst na dowolnej stronie, aby utworzyć pierwszą notatkę"
   },
   "emptyPageGoneTitle": {
     "message": "Brak notatek dla tej strony"
   },
   "emptyPageGoneText": {
-    "message": "Mogły zostać usunięte."
+    "message": "Mogły zostać usunięte"
   },
   "settingToolbar": {
     "message": "Uchwyt przy zaznaczeniu"
   },
   "settingToolbarHint": {
-    "message": "Przycisk na końcu zaznaczonego tekstu."
+    "message": "Przycisk na końcu zaznaczonego tekstu"
   },
   "settingPageIcons": {
     "message": "Ikony stron"
   },
   "settingPageIconsHint": {
-    "message": "Pokazuje ikony witryn na listach. Są zapisywane na tym urządzeniu z otwartej strony, a wyłączenie usuwa zapisane ikony."
+    "message": "Pokazuje ikony witryn na listach. Są zapisywane na tym urządzeniu z otwartej strony, a wyłączenie usuwa zapisane ikony"
+  },
+  "settingTheme": {
+    "message": "Motyw"
+  },
+  "settingThemeHint": {
+    "message": "Wygląd wszystkich elementów wizualnych Annotatora"
+  },
+  "settingPageTheme": {
+    "message": "Motyw okien na stronach"
+  },
+  "settingPageThemeHint": {
+    "message": "Wybierz auto, aby dopasować motyw do czytanej strony"
+  },
+  "settingSiteTheme": {
+    "message": "Okna na tej stronie"
+  },
+  "settingSiteThemeHint": {
+    "message": "Zastępuje powyższe ustawienie tylko dla tej strony"
+  },
+  "siteThemeDefault": {
+    "message": "Domyślnie"
+  },
+  "themeSystem": {
+    "message": "Systemowy"
+  },
+  "themeLight": {
+    "message": "Jasny"
+  },
+  "themeDark": {
+    "message": "Ciemny"
+  },
+  "pageThemeAuto": {
+    "message": "Auto"
   },
   "settingStyle": {
     "message": "Styl zaznaczenia"
@@ -175,31 +208,22 @@
     "message": "Domyślny kolor"
   },
   "settingDefaultColorHint": {
-    "message": "Dla notatek tworzonych z menu."
+    "message": "Domyślna kategoria nowo tworzonych adnotacji"
   },
   "privacyTitle": {
-    "message": "Zapisane tylko na tym urządzeniu"
+    "message": "Twoje dane są prywatne"
   },
   "privacyText": {
-    "message": "Zaznaczenia i notatki nigdy nie opuszczają przeglądarki."
+    "message": "Zaznaczenia i notatki są przechowywane tylko na tym urządzeniu"
   },
   "navAll": {
     "message": "Wszystkie notatki"
   },
-  "navAllSubtitle": {
-    "message": "Ze wszystkich stron."
-  },
   "navPages": {
     "message": "Strony"
   },
-  "navPagesSubtitle": {
-    "message": "Strony z Twoimi zaznaczeniami."
-  },
   "navSettings": {
     "message": "Ustawienia"
-  },
-  "navSettingsSubtitle": {
-    "message": "Wygląd, kategorie, skróty i dane."
   },
   "filterLabel": {
     "message": "Filtry"
@@ -231,7 +255,7 @@
     "message": "Wygląd i działanie"
   },
   "aboutText": {
-    "message": "Otwartoźródłowe, prywatne notatki na stronach."
+    "message": "Otwartoźródłowe, prywatne notatki na stronach"
   },
   "aboutPrivacy": {
     "message": "Polityka prywatności"
@@ -249,7 +273,7 @@
     "message": "Usunąć tę notatkę?"
   },
   "confirmDeleteText": {
-    "message": "Tej operacji nie można cofnąć."
+    "message": "Tej operacji nie można cofnąć"
   },
   "settingSite": {
     "message": "Wyłącz Annotatora na tej stronie"
@@ -300,7 +324,7 @@
     "message": "Kopiuj wszystko jako Markdown"
   },
   "panelEmpty": {
-    "message": "Brak zaznaczeń."
+    "message": "Brak zaznaczeń"
   },
   "panelOrphansTitle": {
     "message": "Nie znaleziono na stronie ($V1$)",
@@ -311,7 +335,7 @@
     }
   },
   "panelOrphansHint": {
-    "message": "Zaznacz nowy tekst i przypnij do niego notatkę."
+    "message": "Zaznacz nowy tekst i przypnij do niego notatkę"
   },
   "pageNoteLabel": {
     "message": "Notatka do strony"
@@ -410,7 +434,7 @@
     "message": "Eksport i kopia zapasowa"
   },
   "dataBackupHint": {
-    "message": "JSON, Markdown lub CSV. Zaimportować można tylko JSON."
+    "message": "JSON, Markdown lub CSV. Zaimportować można tylko JSON"
   },
   "dataImport": {
     "message": "Importuj"
@@ -430,13 +454,13 @@
     }
   },
   "whatsNewShort": {
-    "message": "Lepsze wyszukiwanie i obsługa zagubionych notatek."
+    "message": "Ciemny motyw."
   },
   "whatsNewDismiss": {
     "message": "Rozumiem"
   },
   "readerViewHint": {
-    "message": "Zakreślenia działają na oryginalnej stronie, nie w trybie czytania."
+    "message": "Zakreślenia działają na oryginalnej stronie, nie w trybie czytania"
   },
   "actionExport": {
     "message": "Eksportuj"
@@ -474,7 +498,7 @@
     "message": "Nie ma tu nic do wyeksportowania"
   },
   "exportEmpty": {
-    "message": "Nic do wyeksportowania."
+    "message": "Nic do wyeksportowania"
   },
   "exportFormatLabel": {
     "message": "Format"
@@ -483,19 +507,19 @@
     "message": "JSON"
   },
   "exportJsonHint": {
-    "message": "Pełna kopia zapasowa z kategoriami."
+    "message": "Pełna kopia zapasowa z kategoriami"
   },
   "exportMarkdown": {
     "message": "Markdown"
   },
   "exportMarkdownHint": {
-    "message": "Czytelny dokument do aplikacji z notatkami i edytorów tekstu."
+    "message": "Czytelny dokument do aplikacji z notatkami i edytorów tekstu"
   },
   "exportCsv": {
     "message": "CSV"
   },
   "exportCsvHint": {
-    "message": "Wiersz na zakreślenie, do arkuszy kalkulacyjnych."
+    "message": "Wiersz na zakreślenie, do arkuszy kalkulacyjnych"
   },
   "exportReimportable": {
     "message": "Można zaimportować ponownie"
@@ -519,10 +543,10 @@
     "message": "Średnik ( ; )"
   },
   "exportSeparatorHint": {
-    "message": "Wszystko w jednej kolumnie w arkuszu? Wybierz drugi."
+    "message": "Wszystko w jednej kolumnie w arkuszu? Wybierz drugi"
   },
   "exportCsvFormulaHint": {
-    "message": "Tekst zaczynający się od = + - @ dostaje apostrof, by nie działał jak formuła."
+    "message": "Tekst zaczynający się od = + - @ dostaje apostrof, by nie działał jak formuła"
   },
   "exportAction": {
     "message": "Eksportuj"
@@ -600,7 +624,7 @@
     "message": "Annotator: zezwól na dostęp do plików lokalnych"
   },
   "fileAccessText": {
-    "message": "Włącz „Zezwalaj na dostęp do adresów URL plików” w ustawieniach Annotatora i odśwież stronę."
+    "message": "Włącz „Zezwalaj na dostęp do adresów URL plików” w ustawieniach Annotatora i odśwież stronę"
   },
   "fileAccessOpen": {
     "message": "Otwórz ustawienia"
@@ -609,16 +633,16 @@
     "message": "Pliki lokalne"
   },
   "settingFileAccessOn": {
-    "message": "Działa na plikach HTML z komputera."
+    "message": "Działa na plikach HTML z komputera"
   },
   "settingFileAccessOff": {
-    "message": "Włącz „Zezwalaj na dostęp do adresów URL plików” w ustawieniach rozszerzenia."
+    "message": "Włącz „Zezwalaj na dostęp do adresów URL plików” w ustawieniach rozszerzenia"
   },
   "fileAccessTextFirefox": {
-    "message": "W about:addons otwórz kartę „Uprawnienia i dane” Annotatora, włącz „Dostęp do lokalnych plików na tym komputerze” (nie „Działanie na witrynach z ograniczeniami”) i odśwież stronę."
+    "message": "W about:addons otwórz kartę „Uprawnienia i dane” Annotatora, włącz „Dostęp do lokalnych plików na tym komputerze” (nie „Działanie na witrynach z ograniczeniami”) i odśwież stronę"
   },
   "settingFileAccessOffFirefox": {
-    "message": "W about:addons otwórz kartę „Uprawnienia i dane” Annotatora i włącz „Dostęp do lokalnych plików na tym komputerze” (nie „Działanie na witrynach z ograniczeniami”)."
+    "message": "W about:addons otwórz kartę „Uprawnienia i dane” Annotatora i włącz „Dostęp do lokalnych plików na tym komputerze” (nie „Działanie na witrynach z ograniczeniami”)"
   },
   "fileAccessCopy": {
     "message": "Kopiuj about:addons"
@@ -630,7 +654,7 @@
     "message": "Plików PDF nie da się oznaczać"
   },
   "pdfText": {
-    "message": "Wbudowany czytnik PDF jest niedostępny dla rozszerzeń."
+    "message": "Wbudowany czytnik PDF jest niedostępny dla rozszerzeń"
   },
   "pdfBadge": {
     "message": "Annotator: plików PDF nie da się oznaczać"
@@ -648,7 +672,7 @@
     "message": "Pliki zostały przeniesione?"
   },
   "dataRelocateHint": {
-    "message": "Wskaż notatkom nowy folder lub adres."
+    "message": "Wskaż notatkom nowy folder lub adres"
   },
   "dataRelocateAction": {
     "message": "Zmień lokalizację…"
@@ -657,7 +681,7 @@
     "message": "Zaktualizuj lokalizację notatek"
   },
   "relocateIntro": {
-    "message": "Folder, ścieżka sieciowa lub adres internetowy."
+    "message": "Folder, ścieżka sieciowa lub adres internetowy"
   },
   "relocateFrom": {
     "message": "Dawna lokalizacja"
@@ -666,7 +690,7 @@
     "message": "Nowa lokalizacja"
   },
   "relocateHint": {
-    "message": "Notatki zostaną przeniesione do nowej lokalizacji."
+    "message": "Notatki zostaną przeniesione do nowej lokalizacji"
   },
   "relocateInvalid": {
     "message": "To nie wygląda na folder, plik ani adres internetowy."
@@ -686,7 +710,7 @@
     }
   },
   "relocateMerge": {
-    "message": "$V1$ z nich ma już tam notatki; zostaną połączone.",
+    "message": "$V1$ z nich ma już tam notatki; zostaną połączone",
     "placeholders": {
       "v1": {
         "content": "$1"
@@ -694,7 +718,7 @@
     }
   },
   "relocateReminder": {
-    "message": "Same pliki pozostają bez zmian."
+    "message": "Same pliki pozostają bez zmian"
   },
   "relocateAction": {
     "message": "Przenieś notatki"
@@ -733,7 +757,7 @@
     "message": "Kategorie"
   },
   "categoriesIntro": {
-    "message": "Nazwij kolory według tego, co zaznaczasz, np. „Wielkość próby”. Eksporty używają tych nazw."
+    "message": "Nazwij kolory według tego, co zaznaczasz, np. „Wielkość próby”. Eksporty używają tych nazw"
   },
   "categoryName": {
     "message": "Nazwa"
@@ -807,13 +831,13 @@
     "message": "Przenieś notatki do"
   },
   "categoryDeleteUnused": {
-    "message": "Żadna notatka nie używa tej kategorii."
+    "message": "Żadna notatka nie używa tej kategorii"
   },
   "settingQuickKeys": {
     "message": "Szybkie klawisze"
   },
   "settingQuickKeysHint": {
-    "message": "Zaznacz tekst i naciśnij klawisz kategorii, by go zakreślić."
+    "message": "Zaznacz tekst i naciśnij klawisz kategorii, by go zakreślić"
   },
   "toolbarMore": {
     "message": "Więcej kategorii"
@@ -833,19 +857,19 @@
     }
   },
   "confirmDeleteUndoText": {
-    "message": "Możesz to zaraz cofnąć."
+    "message": "Możesz to zaraz cofnąć"
   },
   "categoryResetTitle": {
     "message": "Przywrócić wbudowane kolory?"
   },
   "categoryResetText": {
-    "message": "Nazwy, kolory i klawisze wbudowanych wrócą do domyślnych. Własne kategorie zostaną."
+    "message": "Nazwy, kolory i klawisze wbudowanych wrócą do domyślnych. Własne kategorie zostaną"
   },
   "categoryResetAction": {
     "message": "Przywróć"
   },
   "settingSitePdf": {
-    "message": "To plik PDF: Annotator tu nie działa."
+    "message": "To plik PDF: Annotator tu nie działa"
   },
   "csvWholePage": {
     "message": "(cała strona)"
@@ -854,7 +878,7 @@
     "message": "Dołącz ustawienia Annotatora"
   },
   "exportIncludeSettingsHint": {
-    "message": "Wygląd, szybkie klawisze i reguły witryn."
+    "message": "Wygląd, szybkie klawisze i reguły witryn"
   },
   "toastImportedSettings": {
     "message": "Przywrócono ustawienia."
@@ -866,7 +890,7 @@
     "message": "Jak korzystać z Annotatora"
   },
   "guideIntro": {
-    "message": "Zakreślaj, notuj i odnajduj wszystko później. Wszystko zostaje na tym urządzeniu."
+    "message": "Zakreślaj, notuj i odnajduj wszystko później. Wszystko zostaje na tym urządzeniu"
   },
   "guideTryTitle": {
     "message": "Wypróbuj tutaj"
@@ -875,7 +899,7 @@
     "message": "Opcjonalnie"
   },
   "guideTryHint": {
-    "message": "Nic tutaj nie jest zapisywane."
+    "message": "Nic tutaj nie jest zapisywane"
   },
   "guideTryReset": {
     "message": "Zacznij od nowa"
@@ -905,25 +929,25 @@
     "message": "Wybieraj klawiszami"
   },
   "guideStepKeysText": {
-    "message": "W pasku kolorów: 1–9 wybiera kategorię, / szuka, N dodaje notatkę. Z szybkimi klawiszami klawisz kategorii od razu zakreśla."
+    "message": "W pasku kolorów: 1–9 wybiera kategorię, / szuka, N dodaje notatkę. Z szybkimi klawiszami klawisz kategorii od razu zakreśla"
   },
   "guideStepPanelTitle": {
     "message": "Panel boczny"
   },
   "guideStepPanelText": {
-    "message": "Zakreślenia strony w kolejności czytania i notatka do całej strony."
+    "message": "Zakreślenia strony w kolejności czytania i notatka do całej strony"
   },
   "guideStepCategoriesTitle": {
     "message": "Własne kategorie"
   },
   "guideStepCategoriesText": {
-    "message": "Ustawienia → Kategorie: nazwij kolory, dodaj kolejne, przypisz klawisze."
+    "message": "Ustawienia → Kategorie: nazwij kolory, dodaj kolejne, przypisz klawisze"
   },
   "guideStepAllTitle": {
     "message": "Wszystko w jednym miejscu"
   },
   "guideStepAllText": {
-    "message": "Wyszukuj, filtruj i eksportuj notatki ze wszystkich stron."
+    "message": "Wyszukuj, filtruj i eksportuj notatki ze wszystkich stron"
   },
   "guideStepFilesTitle": {
     "message": "Pliki z Twojego komputera"
@@ -1005,13 +1029,13 @@
     "message": "Dodaj kilka kategorii"
   },
   "categoryBulkIntro": {
-    "message": "Jedna nazwa w wierszu. Istniejące nazwy zostaną pominięte."
+    "message": "Jedna nazwa w wierszu. Istniejące nazwy zostaną pominięte"
   },
   "categoryBulkPlaceholder": {
     "message": "Wielkość próby\nInterwencja\nWynik"
   },
   "categoryBulkHint": {
-    "message": "Na razie nie ma czego dodać."
+    "message": "Na razie nie ma czego dodać"
   },
   "categoryBulkCount": {
     "message": "Do dodania: $V1$.",
@@ -1126,7 +1150,7 @@
     "message": "Zastosować ustawienia z tego pliku?"
   },
   "importSettingsText": {
-    "message": "Kopia zmienia też te ustawienia:\n$V1$\nNotatki zostaną zaimportowane w każdym przypadku.",
+    "message": "Kopia zmienia też te ustawienia:\n$V1$\nNotatki zostaną zaimportowane w każdym przypadku",
     "placeholders": {
       "v1": {
         "content": "$1"
@@ -1150,6 +1174,14 @@
       }
     }
   },
+  "importSiteThemes": {
+    "message": "Motywy witryn: $V1$",
+    "placeholders": {
+      "v1": {
+        "content": "$1"
+      }
+    }
+  },
   "toastImportTruncated": {
     "message": "Część danych pominięto, bo plik przekracza limity importu."
   },
@@ -1157,7 +1189,7 @@
     "message": "Otworzyć plik na innym komputerze?"
   },
   "confirmOpenNetworkText": {
-    "message": "Ta notatka należy do $V1$. Otwarcie jej łączy Twój komputer z tym serwerem, co może ujawnić dane logowania do Windows, jeśli mu nie ufasz.",
+    "message": "Ta notatka należy do $V1$. Otwarcie jej łączy Twój komputer z tym serwerem, co może ujawnić dane logowania do Windows, jeśli mu nie ufasz",
     "placeholders": {
       "v1": {
         "content": "$1"
@@ -1183,10 +1215,10 @@
     "message": "Przypnij zagubioną notatkę tutaj"
   },
   "lostPinTextOne": {
-    "message": "Tej notatki nie ma już na stronie. Przypiąć do zaznaczonego tekstu? Nowa, pusta notatka zostanie usunięta."
+    "message": "Tej notatki nie ma już na stronie. Przypiąć do zaznaczonego tekstu? Nowa, pusta notatka zostanie usunięta"
   },
   "lostPinTextMany": {
-    "message": "Niektórych notatek nie ma już na stronie. Wybierz tę, którą przypiąć do właśnie zaznaczonego tekstu. Nowa, pusta notatka zostanie usunięta."
+    "message": "Niektórych notatek nie ma już na stronie. Wybierz tę, którą przypiąć do właśnie zaznaczonego tekstu. Nowa, pusta notatka zostanie usunięta"
   },
   "lostPinSelected": {
     "message": "Zaznaczony tekst"
@@ -1198,13 +1230,7 @@
     "message": "Przypnij tutaj"
   },
   "whatsNewItem1": {
-    "message": "Wyszukiwanie przeszukuje całe archiwum: ignoruje polskie znaki, łączy kilka słów i uwzględnia notatki stron."
-  },
-  "whatsNewItem2": {
-    "message": "Notatki, których tekst się zmienił, są dopasowywane ponownie automatycznie, gdy nowe brzmienie jest wystarczająco podobne."
-  },
-  "whatsNewItem3": {
-    "message": "Notatki, których nie udało się dopasować, są zachowane i wyraźnie oznaczone: przypnij je do nowego tekstu, zostaw bez zmian albo usuń."
+    "message": "Ciemny motyw: wybierz go dla popupu i pulpitu, a okna na stronach dopasuj do każdej strony albo ustaw osobno dla wybranej witryny."
   },
   "cardOriginalLabel": {
     "message": "Pierwotnie:"

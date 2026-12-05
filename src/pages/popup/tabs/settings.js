@@ -8,7 +8,6 @@ export function settingsTab() {
   return [
     settingsPanel(state.settings, {
       compact: true,
-      fileAccess: state.fileAccess,
       site: url ? siteKey(url) : null,
       siteName: url ? (isFileUrl(url) ? t('siteLocalFiles') : hostnameOf(url)) : null,
       siteAppLike: state.appLike,

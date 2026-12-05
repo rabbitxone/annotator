@@ -67,8 +67,15 @@ export function canvasColor() {
   return dark ? DARK_CANVAS : WHITE;
 }
 
+export function surfaceOf(el, { root, body, paints }) {
+  return el === root && body && !paints(root) ? body : el;
+}
+
 export function toneFor(el, cache = new Map(), canvas = canvasColor()) {
-  const start = el.parentElement ?? el;
+  return toneOf(el.parentElement ?? el, cache, canvas);
+}
+
+export function toneOf(start, cache = new Map(), canvas = canvasColor()) {
   if (cache.has(start)) return cache.get(start);
 
   const layers = [];

@@ -8,10 +8,11 @@ import { markdownHelp } from '../shared/markdown-help.js';
 import { injectStyle } from '../shared/inject-style.js';
 import { installTooltips } from '../shared/tooltip.js';
 import markdownHelpCss from '../shared/markdown-help.css';
+import scrollbarCss from '../shared/scrollbar.css';
 import tokensCss from '../shared/tokens.css';
 import uiCss from './ui.css';
 import { UI_HOST_TAG } from './anchoring.js';
-import { createFrameEditor } from './frame-editor.js';
+import { createFrameEditor, setFrameTheme } from './frame-editor.js';
 
 const GAP = 8;
 const END_GAP = 4;
@@ -97,6 +98,7 @@ export function createUi(handlers) {
   let host = null;
   let shadow = null;
   let current = null;
+  let theme = null;
   const dismissedLost = new Set();
 
   function ensureHost() {
@@ -106,12 +108,31 @@ export function createUi(handlers) {
       host.style.setProperty(prop, value, 'important');
     }
     shadow = host.attachShadow({ mode: 'closed' });
-    injectStyle(shadow, tokensCss + markdownHelpCss + uiCss);
+    if (theme) host.setAttribute('data-annotator-theme', theme);
+    injectStyle(shadow, tokensCss + scrollbarCss + markdownHelpCss + uiCss);
     installTooltips(shadow, { topLayer: false });
     for (const type of ['keydown', 'keyup', 'keypress']) {
       host.addEventListener(type, (e) => e.stopPropagation());
     }
     document.documentElement.append(host);
+  }
+
+  function setTheme(next) {
+    ensureHost();
+    if (next !== 'dark' && next !== 'light') return;
+    host.setAttribute('data-annotator-theme', next);
+    setFrameTheme(next);
+    theme = next;
+  }
+
+  function syncTheme(getRect) {
+    const rect = getRect?.();
+    const next = handlers.themeAt?.(rect ? { x: (rect.left + rect.right) / 2, y: (rect.top + rect.bottom) / 2 } : null);
+    if (next && next !== theme) setTheme(next);
+  }
+
+  function refreshTheme() {
+    if (host?.isConnected) syncTheme(current?.getRect);
   }
 
   function dismiss(el) {
@@ -215,6 +236,7 @@ export function createUi(handlers) {
       reposition();
       return;
     }
+    syncTheme(getRect);
     const el = h(
       'button',
       {
@@ -254,6 +276,7 @@ export function createUi(handlers) {
   }
 
   function showPicker(getRect) {
+    syncTheme(getRect);
     let query = '';
     let active = 0;
     const list = h('ul', { class: 'picker-list', role: 'listbox' });
@@ -330,6 +353,7 @@ export function createUi(handlers) {
   }
 
   function showToolbar(getRect) {
+    syncTheme(getRect);
     const categories = getCategories();
     const noteKeyTaken = !!categoryForKey(categories, 'n');
     const el = h(
@@ -368,6 +392,7 @@ export function createUi(handlers) {
   }
 
   function openPopover(annotation, getRect, { focus = false } = {}) {
+    syncTheme(getRect);
     let color = annotation.color;
     const original = annotation.note || '';
     const lost = [...(handlers.getLostNotes?.() ?? [])].sort((a, b) => !!a.lostAck - !!b.lostAck);
@@ -417,14 +442,19 @@ export function createUi(handlers) {
       }
       renderSwatches();
       const done = () => {
+        categoryMenu.style.overflow = '';
         if (!menuOpen) categoryMenu.hidden = true;
         reposition();
       };
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return done();
       categoryMenu.getAnimations().forEach((a) => a.cancel());
-      const height = categoryMenu.scrollHeight;
+      const style = getComputedStyle(categoryMenu);
+      const cap = parseFloat(style.maxHeight);
+      const edges = parseFloat(style.borderBottomWidth) || 0;
+      const height = Math.min(categoryMenu.scrollHeight + edges, Number.isFinite(cap) ? cap : Infinity);
+      const full = { height: `${height}px`, opacity: 1, paddingTop: style.paddingTop, paddingBottom: style.paddingBottom, borderBottomWidth: style.borderBottomWidth };
       const shut = { height: '0px', opacity: 0, paddingTop: '0px', paddingBottom: '0px', borderBottomWidth: '0px' };
-      const full = { height: `${height}px`, opacity: 1 };
+      categoryMenu.style.overflow = 'hidden';
       const motion = categoryMenu.animate(open ? [shut, full] : [full, shut], {
         duration: 260,
         easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
@@ -872,6 +902,8 @@ export function createUi(handlers) {
 
   return {
     shadowRoot,
+    setTheme,
+    refreshTheme,
     showHandle,
     showToolbar,
     openPopover,

@@ -33,11 +33,13 @@ export function renderHeader() {
     subtitle.replaceChildren(
       /^(https?|file):/i.test(state.pageUrl) ? h('a', { href: state.pageUrl, target: '_blank', rel: 'noopener', title: state.pageUrl }, address) : address,
     );
+    subtitle.hidden = false;
     document.title = `${title.textContent} · Annotator`;
   } else {
     const key = TITLES[state.view];
     title.textContent = t(key);
-    subtitle.textContent = t(`${key}Subtitle`);
+    subtitle.replaceChildren();
+    subtitle.hidden = true;
     document.title = `${t(key)} · Annotator`;
   }
   replaySwipe(title);

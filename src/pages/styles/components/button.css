@@ -67,6 +67,16 @@
   background: var(--danger-hover);
 }
 
+:root[data-theme='dark'] .btn-danger {
+  border-color: var(--danger-line);
+  background: var(--danger-fill);
+  color: var(--danger-ink);
+}
+
+:root[data-theme='dark'] .btn-danger:hover {
+  background: var(--danger-fill-hover);
+}
+
 .icon-btn {
   display: inline-flex;
   align-items: center;

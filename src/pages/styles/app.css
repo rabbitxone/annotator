@@ -1,4 +1,5 @@
 @import '../../shared/tokens.css';
+@import '../../shared/scrollbar.css';
 @import '../../shared/note-editor.css';
 @import '../../shared/markdown-help.css';
 @import './base.css';

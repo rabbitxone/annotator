@@ -2,8 +2,9 @@ import { api } from '../../shared/api.js';
 import { h } from '../../shared/dom.js';
 import { t } from '../../shared/i18n.js';
 import { icon } from '../../shared/icons.js';
-import { clearFavicons, setSiteRule, siteRuleOf, updateSettings } from '../../shared/store.js';
+import { clearFavicons, setSiteRule, setSiteTheme, siteRuleOf, updateSettings } from '../../shared/store.js';
 import { fileAccessKeys } from '../../shared/file-access.js';
+import { normalizePageTheme, normalizeTheme, siteThemeOf } from '../../shared/theme.js';
 import { shortcutNode } from '../../shared/keys.js';
 import { segmented } from './segmented.js';
 import { liveSwatchPicker } from './swatch-picker.js';
@@ -58,8 +59,27 @@ export function settingsPanel(settings, { compact = false, site = null, siteName
           : toggle(siteRuleOf(settings, site) === 'never', t('settingSite'), (on) => setSiteRule(site, on ? 'never' : 'auto')),
       siteUnavailable ?? (siteAppLike ? t('settingSiteAppHint') : null),
     ),
+    site &&
+    !siteUnavailable &&
+    settingItem(
+      'sun',
+      t('settingSiteTheme'),
+      t('settingSiteThemeHint'),
+      segmented(
+        [
+          { value: 'default', label: t('siteThemeDefault') },
+          { value: 'auto', label: t('pageThemeAuto') },
+          { value: 'light', label: t('themeLight') },
+          { value: 'dark', label: t('themeDark') },
+        ],
+        siteThemeOf(settings, site) ?? 'default',
+        (theme) => setSiteTheme(site, theme),
+        { ariaLabel: t('settingSiteTheme') },
+      ),
+      null,
+      { stacked: compact },
+    ),
     fileAccess !== null &&
-    !(compact && fileAccess) &&
     settingItem(
       'folder',
       t('settingFileAccess'),
@@ -69,6 +89,39 @@ export function settingsPanel(settings, { compact = false, site = null, siteName
         : fileAccessButton(),
       null,
       { stacked: !fileAccess },
+    ),
+    !compact &&
+    settingItem(
+      'moon',
+      t('settingTheme'),
+      t('settingThemeHint'),
+      segmented(
+        [
+          { value: 'system', label: t('themeSystem') },
+          { value: 'light', label: t('themeLight') },
+          { value: 'dark', label: t('themeDark') },
+        ],
+        normalizeTheme(settings.theme),
+        (theme) => save({ theme }),
+        { ariaLabel: t('settingTheme') },
+      ),
+    ),
+    !compact &&
+    settingItem(
+      'sun',
+      t('settingPageTheme'),
+      t('settingPageThemeHint'),
+      segmented(
+        [
+          { value: 'auto', label: t('pageThemeAuto') },
+          { value: 'system', label: t('themeSystem') },
+          { value: 'light', label: t('themeLight') },
+          { value: 'dark', label: t('themeDark') },
+        ],
+        normalizePageTheme(settings.pageTheme),
+        (pageTheme) => save({ pageTheme }),
+        { ariaLabel: t('settingPageTheme') },
+      ),
     ),
     settingItem(
       'underline',

@@ -75,6 +75,11 @@
   text-transform: uppercase;
 }
 
+:root[data-theme='dark'] .avatar {
+  background: hsl(var(--hue) 22% 21%);
+  color: hsl(var(--hue) 38% 72%);
+}
+
 .avatar-favicon {
   border: 1px solid var(--border);
   background: var(--surface-raised);

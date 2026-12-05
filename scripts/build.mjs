@@ -19,6 +19,7 @@ const ENTRIES = {
   dashboard: 'pages/dashboard/index.js',
   guide: 'pages/guide/index.js',
   editor: 'pages/editor/index.js',
+  'theme-boot': 'shared/theme-boot.js',
 };
 
 const STYLE_ENTRIES = ['popup', 'dashboard', 'guide', 'editor'];
@@ -109,6 +110,7 @@ async function copyStatic(out) {
   await cp(join(root, 'node_modules/@mozilla/readability/LICENSE.md'), join(out, 'licenses/readability-LICENSE.md'));
   for (const file of ['LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES.md']) await cp(join(root, file), join(out, 'licenses', file));
   await cp(join(src, 'icons/logo.svg'), join(out, 'icons/logo.svg'));
+  await cp(join(src, 'icons/logo-dark.svg'), join(out, 'icons/logo-dark.svg'));
   for (const page of STYLE_ENTRIES) await cp(join(src, 'pages', page, 'index.html'), join(out, `${page}.html`));
 }
 

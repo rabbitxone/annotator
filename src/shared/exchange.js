@@ -1,5 +1,6 @@
 import { isValidCategoryId, sanitizeStoredCategories } from './categories.js';
 import { colorById, getCategories } from './constants.js';
+import { PAGE_THEMES, SITE_THEMES, THEMES } from './theme.js';
 import { normalizeUrl, pageName, siteLabel, sourceOf } from './url.js';
 
 export const BACKUP_FORMAT = 'annotator-backup';
@@ -88,10 +89,19 @@ export function sanitizeBackupSettings(raw) {
   for (const key of ['selectionToolbar', 'quickKeys', 'pageIcons']) if (typeof raw[key] === 'boolean') out[key] = raw[key];
   if (raw.highlightStyle === 'background' || raw.highlightStyle === 'underline') out.highlightStyle = raw.highlightStyle;
   if (isValidCategoryId(raw.defaultColor)) out.defaultColor = raw.defaultColor;
+  if (THEMES.includes(raw.theme)) out.theme = raw.theme;
+  if (PAGE_THEMES.includes(raw.pageTheme)) out.pageTheme = raw.pageTheme;
   if (raw.siteRules && typeof raw.siteRules === 'object' && !Array.isArray(raw.siteRules)) {
     out.siteRules = Object.fromEntries(
       Object.entries(raw.siteRules)
         .filter(([site, rule]) => typeof site === 'string' && site.length <= 2048 && SITE_RULES.has(rule))
+        .slice(0, 5000),
+    );
+  }
+  if (raw.siteThemes && typeof raw.siteThemes === 'object' && !Array.isArray(raw.siteThemes)) {
+    out.siteThemes = Object.fromEntries(
+      Object.entries(raw.siteThemes)
+        .filter(([site, theme]) => typeof site === 'string' && site.length <= 2048 && SITE_THEMES.includes(theme))
         .slice(0, 5000),
     );
   }

@@ -35,15 +35,21 @@ const SETTING_LABELS = {
   pageIcons: 'settingPageIcons',
   highlightStyle: 'settingStyle',
   defaultColor: 'settingDefaultColor',
+  theme: 'settingTheme',
+  pageTheme: 'settingPageTheme',
 };
+
+const THEME_VALUE_LABELS = { system: 'themeSystem', light: 'themeLight', dark: 'themeDark', auto: 'pageThemeAuto' };
 
 function describeSettings(settings) {
   const state = (on) => t(on ? 'importValueOn' : 'importValueOff');
   return Object.entries(settings)
     .map(([key, value]) => {
       if (key === 'siteRules') return t('importSiteRules', [formatNumber(Object.keys(value).length)]);
+      if (key === 'siteThemes') return t('importSiteThemes', [formatNumber(Object.keys(value).length)]);
       const label = SETTING_LABELS[key] ? t(SETTING_LABELS[key]) : key;
-      return `${label}: ${typeof value === 'boolean' ? state(value) : String(value)}`;
+      const shown = typeof value === 'boolean' ? state(value) : THEME_VALUE_LABELS[value] ? t(THEME_VALUE_LABELS[value]) : String(value);
+      return `${label}: ${shown}`;
     })
     .join('\n');
 }
@@ -63,12 +69,13 @@ export async function importBackup(file) {
     const { added, updated } = await importPages(pages);
     if (settings && !(await confirmSettings(settings))) settings = null;
     if (settings) {
-      const { defaultColor, siteRules, ...rest } = settings;
+      const { defaultColor, siteRules, siteThemes, ...rest } = settings;
       const known = getCategories().some((c) => c.id === defaultColor);
       state.settings = await updateSettings({
         ...rest,
         ...(known ? { defaultColor } : {}),
         ...(siteRules ? { siteRules: { ...state.settings.siteRules, ...siteRules } } : {}),
+        ...(siteThemes ? { siteThemes: { ...state.settings.siteThemes, ...siteThemes } } : {}),
       });
       applyCategories(state.settings);
     }

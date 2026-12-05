@@ -10,3 +10,19 @@
 .brand img {
   display: block;
 }
+
+:root img.logo-dark {
+  display: none;
+}
+
+:root[data-theme='dark'] img.logo-light {
+  display: none;
+}
+
+:root[data-theme='dark'] img.logo-dark {
+  display: inline;
+}
+
+:root[data-theme='dark'] .brand img.logo-dark {
+  display: block;
+}

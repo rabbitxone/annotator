@@ -18,6 +18,7 @@ All data is stored locally on your device. It is never sent to the developer or 
 - **Formatting in notes** – `**bold**`, `*italics*`, `` `code` ``, lists and links, previewed live while you type (the markers show only next to the cursor).
 - **Lost notes** – when a page changes, select the new wording and click *Pin to selection*.
 - **Page icons** – lists show each site's icon, copied from the browser (Chrome's icon cache, or the tab's icon in Firefox) and stored locally. Turn them off in *Settings → Page icons*, which also deletes the saved icons.
+- **Dark theme** – *Settings → Theme* switches the popup and the dashboard between system, light and dark. *Windows on pages* (toolbar, note windows, side panel) can match each page automatically, follow the system or stay light or dark; the popup can override this for the current site.
 - **Copy quote with link** – the quote, your note and a link that scrolls to the text, even without the extension.
 - **Export** – all notes, the current list or a selection:
   - **JSON** – a full backup (notes, categories, settings) that can be imported on another device. Importing merges and never deletes.

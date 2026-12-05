@@ -294,3 +294,11 @@ test('backup keeps the original quote of a re-pinned note', () => {
   const { pages: parsed } = parseBackup(JSON.stringify(createBackup(pages, { now: 0 })));
   assert.equal(parsed[0].annotations[0].originalQuote, 'old words');
 });
+
+test('theme settings travel in a backup, and only valid ones come back', () => {
+  const settings = { theme: 'dark', pageTheme: 'auto', siteThemes: { 'a.com': 'light', 'b.com': 'system', 'c.com': 'auto' } };
+  const parsed = parseBackup(JSON.stringify(createBackup([], { now: 0, settings })));
+  assert.deepEqual(parsed.settings, { theme: 'dark', pageTheme: 'auto', siteThemes: { 'a.com': 'light', 'c.com': 'auto' } });
+  const bad = parseBackup(JSON.stringify({ ...createBackup([], { now: 0 }), settings: { theme: 'auto', pageTheme: 'neon', siteThemes: [] } }));
+  assert.equal(bad.settings, null, 'the pages have no auto, and a list is not a set of site themes');
+});
