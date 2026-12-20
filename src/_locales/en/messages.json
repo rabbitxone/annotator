@@ -220,10 +220,69 @@
     "message": "Citation template"
   },
   "citationTemplateHint": {
-    "message": "Fields: {author}, {title}, {site}, {published}, {accessed}, {url}. Text in [ ] is left out when a field inside it is empty."
+    "message": "Click a field to add it where the cursor is. Text in [ ] is left out when a field inside it is empty, so “[{author}, ]” disappears on pages without an author."
   },
   "citationSampleTitle": {
     "message": "How Notes Work"
+  },
+  "citationFields": {
+    "message": "Template fields"
+  },
+  "citationField_author": {
+    "message": "Author or authors"
+  },
+  "citationField_title": {
+    "message": "Page title"
+  },
+  "citationField_site": {
+    "message": "Site name, or the address when the page gives none"
+  },
+  "citationField_published": {
+    "message": "Publication date"
+  },
+  "citationField_accessed": {
+    "message": "Day the text was highlighted"
+  },
+  "citationField_url": {
+    "message": "Address, linked to the highlighted text"
+  },
+  "citationOptionalHint": {
+    "message": "Optional part: left out when a field inside is empty"
+  },
+  "citationReset": {
+    "message": "Restore default"
+  },
+  "citationUnknownFields": {
+    "message": "Unknown fields: $VALUE$ – they will be copied as written.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "citationBrackets": {
+    "message": "Square brackets do not pair up, or one is inside another, so they will be copied as written."
+  },
+  "citationNoUrl": {
+    "message": "Without {url} the citation will not link to the page."
+  },
+  "citationDateFormat": {
+    "message": "Date"
+  },
+  "citationAuthorFormat": {
+    "message": "Author"
+  },
+  "citationItalic": {
+    "message": "Title in italics"
+  },
+  "citationPreviewFull": {
+    "message": "Page with an author and date"
+  },
+  "citationPreviewBare": {
+    "message": "Page without them"
+  },
+  "citationEditInDashboard": {
+    "message": "Edit the template in the dashboard"
   },
   "settingDefaultColor": {
     "message": "Default color"

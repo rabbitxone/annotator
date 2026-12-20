@@ -1,5 +1,6 @@
 import { copyText } from '../../shared/clipboard.js';
 import { quoteSnippet } from '../../shared/exchange.js';
+import { uiLanguage } from '../../shared/i18n.js';
 import { citationOf } from '../../shared/cite.js';
 import { updateAnnotation } from '../../shared/store.js';
 import { annotationMatches } from '../../shared/search.js';
@@ -52,7 +53,7 @@ export function card(annotation, page, extra) {
     query: state.query,
     onSave: (patch) => updateAnnotation(page.url, annotation.id, patch),
     onDelete: () => confirmAndDelete([{ annotation, page }]),
-    onCopy: () => copyText(quoteSnippet(annotation, page, citationOf(state.settings))),
+    onCopy: () => copyText(quoteSnippet(annotation, page, citationOf(state.settings, uiLanguage()))),
     onEditingChange: setEditing,
     ...extra,
   });

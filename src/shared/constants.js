@@ -88,6 +88,9 @@ export const DEFAULT_SETTINGS = {
   pageTheme: 'auto',
   citationStyle: 'link',
   citationTemplate: '',
+  citationDate: 'iso',
+  citationAuthor: 'full',
+  citationItalic: true,
   siteThemes: {},
   siteRules: {},
 };

@@ -316,10 +316,18 @@ export async function getSettings() {
   return withDefaults(settings);
 }
 
-export async function updateSettings(patch) {
-  const next = { ...(await getSettings()), ...patch };
-  await storage().set({ settings: next });
-  return next;
+// Changes run one after another, so two quick edits (a template, then its date format) cannot undo each other.
+// patch may be a function of the current settings.
+let settingsQueue = Promise.resolve();
+export function updateSettings(patch) {
+  const run = settingsQueue.then(async () => {
+    const current = await getSettings();
+    const next = { ...current, ...(typeof patch === 'function' ? patch(current) : patch) };
+    await storage().set({ settings: next });
+    return next;
+  });
+  settingsQueue = run.catch(() => {});
+  return run;
 }
 
 export const siteRuleOf = (settings, host) => {
@@ -327,20 +335,22 @@ export const siteRuleOf = (settings, host) => {
   return rules && Object.hasOwn(rules, host) ? rules[host] : undefined;
 };
 
-export async function setSiteRule(host, rule) {
-  const { siteRules } = await getSettings();
-  const next = new Map(Object.entries(siteRules ?? {}));
-  if (rule === 'always' || rule === 'never') next.set(host, rule);
-  else next.delete(host);
-  return updateSettings({ siteRules: Object.fromEntries(next) });
+export function setSiteRule(host, rule) {
+  return updateSettings(({ siteRules }) => {
+    const next = new Map(Object.entries(siteRules ?? {}));
+    if (rule === 'always' || rule === 'never') next.set(host, rule);
+    else next.delete(host);
+    return { siteRules: Object.fromEntries(next) };
+  });
 }
 
-export async function setSiteTheme(host, theme) {
-  const { siteThemes } = await getSettings();
-  const next = new Map(Object.entries(siteThemes ?? {}));
-  if (normalizeSiteTheme(theme)) next.set(host, theme);
-  else next.delete(host);
-  return updateSettings({ siteThemes: Object.fromEntries(next) });
+export function setSiteTheme(host, theme) {
+  return updateSettings(({ siteThemes }) => {
+    const next = new Map(Object.entries(siteThemes ?? {}));
+    if (normalizeSiteTheme(theme)) next.set(host, theme);
+    else next.delete(host);
+    return { siteThemes: Object.fromEntries(next) };
+  });
 }
 
 export function onStoreChange(listener) {

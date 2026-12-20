@@ -9,11 +9,39 @@ export const TEMPLATE_FIELDS = ['author', 'title', 'site', 'published', 'accesse
 export const normalizeTemplate = (template) =>
   typeof template === 'string' && template.trim() ? template.replace(/[\r\n]+/g, ' ').slice(0, TEMPLATE_MAX) : DEFAULT_TEMPLATE;
 
-// What a copied quote is cited with, from the settings.
-export const citationOf = (settings) => ({
+export const DATE_FORMATS = ['iso', 'numeric', 'long', 'long-en'];
+export const AUTHOR_FORMATS = ['full', 'last-first', 'last-initials'];
+const pick = (value, allowed) => (allowed.includes(value) ? value : allowed[0]);
+
+// What a copied quote is cited with, from the settings. locale names months in the "long" date format.
+export const citationOf = (settings, locale = 'en') => ({
   style: normalizeCitationStyle(settings?.citationStyle),
   template: normalizeTemplate(settings?.citationTemplate),
+  dateFormat: pick(settings?.citationDate, DATE_FORMATS),
+  authorFormat: pick(settings?.citationAuthor, AUTHOR_FORMATS),
+  italicTitle: settings?.citationItalic !== false,
+  locale,
 });
+
+// Fields a template names that citations do not know, such as {autor} for {author}.
+export function unknownFields(template) {
+  const unknown = new Set();
+  for (const [, name] of String(template ?? '').matchAll(/\{([^{}\s]*)\}/g)) {
+    if (!TEMPLATE_FIELDS.includes(name.toLowerCase())) unknown.add(`{${name}}`);
+  }
+  return [...unknown];
+}
+
+// Brackets that do not pair up, which would print as they are.
+export const unbalancedBrackets = (template) => {
+  let depth = 0;
+  for (const c of String(template ?? '')) {
+    if (c === '[') depth++;
+    else if (c === ']' && --depth < 0) return true;
+    if (depth > 1) return true;
+  }
+  return depth !== 0;
+};
 
 export const SOURCE_LIMITS = { author: 500, site: 300, published: 40, url: 8192 };
 
@@ -129,10 +157,43 @@ function mlaDate(date) {
   return d ? `${d} ${MLA_MONTHS[m - 1]} ${y}` : `${MLA_MONTHS[m - 1]} ${y}`;
 }
 
+const pad = (n) => String(n).padStart(2, '0');
+
+function intlDate(locale, y, m, d) {
+  const options = d ? { year: 'numeric', month: 'long', day: 'numeric' } : { year: 'numeric', month: 'long' };
+  try {
+    return new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' }).format(Date.UTC(y, m - 1, d || 1));
+  } catch {
+    return d ? `${d} ${MONTHS[m - 1]} ${y}` : `${MONTHS[m - 1]} ${y}`;
+  }
+}
+
+// "2024", "2024-03" or "2024-03-07" in the chosen format; a missing month or day is simply left out.
+export function formatDate(date, format = 'iso', locale = 'en') {
+  const [y, m, d] = parts(date);
+  if (!y) return '';
+  if (!m || format === 'iso') return date;
+  if (format === 'numeric') return d ? `${pad(d)}.${pad(m)}.${y}` : `${pad(m)}.${y}`;
+  if (format === 'long-en') return d ? `${MONTHS[m - 1]} ${d}, ${y}` : `${MONTHS[m - 1]} ${y}`;
+  return intlDate(locale, y, m, d);
+}
+
+function formatAuthors(names, format) {
+  if (format === 'full') return names.join(', ');
+  const written = names.map((name) => {
+    const person = personName(name);
+    if (!person) return name;
+    return `${person.family}, ${format === 'last-initials' ? initials(person.given) : person.given.join(' ')}`;
+  });
+  // Commas sit inside "Kowalski, Jan", so names are kept apart with semicolons.
+  return written.join('; ');
+}
+
 const endWith = (text, mark) => (/[.!?]$/.test(text) ? text : text + mark);
 const sameName = (a, b) => a && b && a.toLowerCase() === b.toLowerCase();
 
-export function citationFields(annotation, page, template) {
+// options: { template, dateFormat, authorFormat, italicTitle, locale } for the custom style.
+export function citationFields(annotation, page, options = {}) {
   const source = annotation?.source ?? {};
   const url = source.url || page.url;
   const site = source.site || (isFileUrl(url) ? '' : hostnameOf(url));
@@ -143,7 +204,7 @@ export function citationFields(annotation, page, template) {
     published: source.published ?? '',
     accessed: localIso(annotation?.createdAt ?? Date.now()),
     url,
-    template,
+    ...(typeof options === 'string' ? { template: options } : options),
   };
 }
 
@@ -182,12 +243,13 @@ export function citationPieces(style, fields) {
 
 // {field} is replaced by its value; [ ... ] is left out when a field inside it is empty.
 function templatePieces(template, fields) {
+  const { dateFormat = 'iso', authorFormat = 'full', italicTitle = true, locale = 'en' } = fields;
   const values = {
-    author: fields.authors.join(', '),
+    author: formatAuthors(fields.authors, authorFormat),
     title: fields.title,
     site: fields.site,
-    published: fields.published,
-    accessed: fields.accessed,
+    published: formatDate(fields.published, dateFormat, locale),
+    accessed: formatDate(fields.accessed, dateFormat, locale),
     url: fields.url,
   };
   const fill = (text) => {
@@ -204,7 +266,7 @@ function templatePieces(template, fields) {
       }
       if (!values[name]) missing = true;
       else if (name === 'url') out.push({ url: values.url, label: values.url });
-      else out.push({ text: values[name], italic: name === 'title' || undefined });
+      else out.push({ text: values[name], italic: (italicTitle && name === 'title') || undefined });
     }
     if (last < text.length) out.push({ text: text.slice(last) });
     return { out, missing };

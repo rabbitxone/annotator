@@ -1,5 +1,5 @@
 import { isValidCategoryId, sanitizeStoredCategories } from './categories.js';
-import { citationFields, citationPieces, CITATION_STYLES, normalizeTemplate, sanitizeSource, TEMPLATE_MAX } from './cite.js';
+import { AUTHOR_FORMATS, citationFields, citationPieces, CITATION_STYLES, DATE_FORMATS, normalizeTemplate, sanitizeSource, TEMPLATE_MAX } from './cite.js';
 import { colorById, getCategories } from './constants.js';
 import { PAGE_THEMES, SITE_THEMES, THEMES } from './theme.js';
 import { normalizeUrl, pageName, siteLabel, sourceOf } from './url.js';
@@ -98,6 +98,9 @@ export function sanitizeBackupSettings(raw) {
   if (typeof raw.citationTemplate === 'string' && raw.citationTemplate.trim() && raw.citationTemplate.length <= TEMPLATE_MAX) {
     out.citationTemplate = normalizeTemplate(raw.citationTemplate);
   }
+  if (DATE_FORMATS.includes(raw.citationDate)) out.citationDate = raw.citationDate;
+  if (AUTHOR_FORMATS.includes(raw.citationAuthor)) out.citationAuthor = raw.citationAuthor;
+  if (typeof raw.citationItalic === 'boolean') out.citationItalic = raw.citationItalic;
   if (raw.siteRules && typeof raw.siteRules === 'object' && !Array.isArray(raw.siteRules)) {
     out.siteRules = Object.fromEntries(
       Object.entries(raw.siteRules)
@@ -360,8 +363,8 @@ export function toMarkdown(groups, labels = {}, { groupBy = 'page', now = Date.n
   return out.join('\n\n') + '\n';
 }
 
-function markdownCitation({ style, template }, annotation, page) {
-  return citationPieces(style, citationFields(annotation, page, template))
+function markdownCitation({ style = 'link', ...options }, annotation, page) {
+  return citationPieces(style, citationFields(annotation, page, options))
     .map((p) => {
       if (p.url) return mdLink(p.label, p.url === page.url ? textFragmentUrl(page.url, annotation.quote?.exact) : p.url);
       const text = escapeMarkdown(p.text);

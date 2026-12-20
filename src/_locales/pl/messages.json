@@ -220,10 +220,69 @@
     "message": "Szablon cytowania"
   },
   "citationTemplateHint": {
-    "message": "Pola: {author}, {title}, {site}, {published}, {accessed}, {url}. Tekst w [ ] znika, gdy pole w środku jest puste."
+    "message": "Kliknij pole, aby wstawić je w miejscu kursora. Tekst w [ ] znika, gdy pole w środku jest puste, więc „[{author}, ]” nie pojawi się na stronach bez autora."
   },
   "citationSampleTitle": {
     "message": "Jak działają notatki"
+  },
+  "citationFields": {
+    "message": "Pola szablonu"
+  },
+  "citationField_author": {
+    "message": "Autor lub autorzy"
+  },
+  "citationField_title": {
+    "message": "Tytuł strony"
+  },
+  "citationField_site": {
+    "message": "Nazwa strony albo adres, gdy strona jej nie podaje"
+  },
+  "citationField_published": {
+    "message": "Data publikacji"
+  },
+  "citationField_accessed": {
+    "message": "Dzień zaznaczenia tekstu"
+  },
+  "citationField_url": {
+    "message": "Adres, z linkiem do zaznaczonego tekstu"
+  },
+  "citationOptionalHint": {
+    "message": "Część opcjonalna: znika, gdy pole w środku jest puste"
+  },
+  "citationReset": {
+    "message": "Przywróć domyślny"
+  },
+  "citationUnknownFields": {
+    "message": "Nieznane pola: $VALUE$ – zostaną skopiowane tak, jak są wpisane.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "citationBrackets": {
+    "message": "Nawiasy kwadratowe nie tworzą par albo jeden jest w drugim, więc zostaną skopiowane tak, jak są."
+  },
+  "citationNoUrl": {
+    "message": "Bez {url} cytowanie nie będzie linkować do strony."
+  },
+  "citationDateFormat": {
+    "message": "Data"
+  },
+  "citationAuthorFormat": {
+    "message": "Autor"
+  },
+  "citationItalic": {
+    "message": "Tytuł kursywą"
+  },
+  "citationPreviewFull": {
+    "message": "Strona z autorem i datą"
+  },
+  "citationPreviewBare": {
+    "message": "Strona bez nich"
+  },
+  "citationEditInDashboard": {
+    "message": "Edytuj szablon w panelu"
   },
   "settingDefaultColor": {
     "message": "Domyślny kolor"

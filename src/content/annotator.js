@@ -4,6 +4,7 @@ import { categoryForKey } from '../shared/categories.js';
 import { copyText } from '../shared/clipboard.js';
 import { getCategories } from '../shared/constants.js';
 import { quoteSnippet, toMarkdown } from '../shared/exchange.js';
+import { uiLanguage } from '../shared/i18n.js';
 import { citationOf } from '../shared/cite.js';
 import { exportLabels } from '../shared/export-labels.js';
 import { needsFavicon } from '../shared/favicon.js';
@@ -101,7 +102,7 @@ export function startAnnotator(env) {
     },
     onCopy: (id) => {
       const a = annotations.find((x) => x.id === id);
-      return a ? copyText(quoteSnippet(a, currentPage(), citationOf(settings)), ui.shadowRoot()) : false;
+      return a ? copyText(quoteSnippet(a, currentPage(), citationOf(settings, uiLanguage())), ui.shadowRoot()) : false;
     },
     onDelete: (id) => {
       removeLocal([id]);

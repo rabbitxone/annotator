@@ -3,7 +3,7 @@ import { colorById, getCategories } from '../../../shared/constants.js';
 import { h } from '../../../shared/dom.js';
 import { quoteSnippet } from '../../../shared/exchange.js';
 import { citationOf } from '../../../shared/cite.js';
-import { formatNumber, plural, t } from '../../../shared/i18n.js';
+import { formatNumber, plural, t, uiLanguage } from '../../../shared/i18n.js';
 import { icon } from '../../../shared/icons.js';
 import { setPageNote, updateAnnotation } from '../../../shared/store.js';
 import { confirmAndDelete, openNote } from '../../components/actions.js';
@@ -117,7 +117,7 @@ function cardFor({ annotation, page }, showSource) {
     selected: state.selected.has(key),
     query: state.query,
     onGo: () => openNote(page, annotation.id),
-    onCopy: () => copyText(quoteSnippet(annotation, page, citationOf(state.settings))),
+    onCopy: () => copyText(quoteSnippet(annotation, page, citationOf(state.settings, uiLanguage()))),
     onSave: (patch) => updateAnnotation(page.url, annotation.id, patch),
     onDelete: () => confirmAndDelete([{ annotation, page }]),
     onSelect: (checked) => {

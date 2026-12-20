@@ -1,6 +1,19 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { citationFields, citationOf, citationText, DEFAULT_TEMPLATE, normalizeCitationStyle, normalizePublished, sanitizeSource, splitAuthors } from '../../src/shared/cite.js';
+import {
+  citationFields,
+  citationOf,
+  citationPieces,
+  citationText,
+  DEFAULT_TEMPLATE,
+  formatDate,
+  normalizeCitationStyle,
+  normalizePublished,
+  sanitizeSource,
+  splitAuthors,
+  unbalancedBrackets,
+  unknownFields,
+} from '../../src/shared/cite.js';
 import { parseBackup, quoteSnippet, sanitizeBackupSettings } from '../../src/shared/exchange.js';
 
 const createdAt = Date.UTC(2026, 11, 20, 12);
@@ -103,9 +116,43 @@ test('custom templates fill fields and drop [optional] parts that are empty', ()
   assert.equal(custom('[by {author}] {title}', { site: 'X' }), ' How Notes Work');
 });
 
-test('the citation setting falls back to the default template', () => {
-  assert.deepEqual(citationOf({}), { style: 'link', template: DEFAULT_TEMPLATE });
-  assert.deepEqual(citationOf({ citationStyle: 'custom', citationTemplate: '{title}\n{url}' }), { style: 'custom', template: '{title} {url}' });
+test('the citation setting falls back to defaults', () => {
+  assert.deepEqual(citationOf({}), { style: 'link', template: DEFAULT_TEMPLATE, dateFormat: 'iso', authorFormat: 'full', italicTitle: true, locale: 'en' });
+  const custom = citationOf({ citationStyle: 'custom', citationTemplate: '{title}\n{url}', citationDate: 'nope', citationAuthor: 'last-first', citationItalic: false }, 'pl');
+  assert.deepEqual(custom, { style: 'custom', template: '{title} {url}', dateFormat: 'iso', authorFormat: 'last-first', italicTitle: false, locale: 'pl' });
+});
+
+test('dates follow the chosen format, partial dates included', () => {
+  assert.equal(formatDate('2024-03-07', 'iso'), '2024-03-07');
+  assert.equal(formatDate('2024-03-07', 'numeric'), '07.03.2024');
+  assert.equal(formatDate('2024-03', 'numeric'), '03.2024');
+  assert.equal(formatDate('2024-03-07', 'long-en'), 'March 7, 2024');
+  assert.equal(formatDate('2024-03-07', 'long', 'pl'), '7 marca 2024');
+  assert.equal(formatDate('2024-03-07', 'long', 'en-GB'), '7 March 2024');
+  assert.equal(formatDate('2024-03', 'long', 'pl'), 'marzec 2024');
+  assert.equal(formatDate('2024', 'long', 'pl'), '2024');
+  assert.equal(formatDate('', 'long', 'pl'), '');
+  assert.equal(formatDate('2024-03-07', 'long', 'xx-invalid-'), '7 March 2024');
+});
+
+test('custom templates write authors and dates as configured', () => {
+  const source = { author: 'Jan Kowalski, Anna Maria Nowak, World Health Organization', site: 'Blog', published: '2024-03-07' };
+  const custom = (options) => citationText('custom', citationFields(annotation(source), page, { template: '{author} | {published} | {accessed}', ...options }));
+  assert.equal(custom({}), 'Jan Kowalski, Anna Maria Nowak, World Health Organization | 2024-03-07 | 2026-12-20');
+  assert.equal(custom({ authorFormat: 'last-first' }).split(' | ')[0], 'Kowalski, Jan; Nowak, Anna Maria; World Health Organization');
+  assert.equal(custom({ authorFormat: 'last-initials' }).split(' | ')[0], 'Kowalski, J.; Nowak, A. M.; World Health Organization');
+  assert.equal(custom({ dateFormat: 'long', locale: 'pl' }).split(' | ').slice(1).join(' | '), '7 marca 2024 | 20 grudnia 2026');
+  const plain = citationPieces('custom', citationFields(annotation(source), page, { template: '{title}', italicTitle: false }));
+  assert.deepEqual(plain, [{ text: 'How Notes Work', italic: undefined }]);
+});
+
+test('template problems are found before they are copied', () => {
+  assert.deepEqual(unknownFields(DEFAULT_TEMPLATE), []);
+  assert.deepEqual(unknownFields('{Author} {autor} {date} {autor}'), ['{autor}', '{date}']);
+  assert.equal(unbalancedBrackets(DEFAULT_TEMPLATE), false);
+  assert.equal(unbalancedBrackets('[{author}'), true);
+  assert.equal(unbalancedBrackets('{author}]'), true);
+  assert.equal(unbalancedBrackets('[a [b] c]'), true);
 });
 
 test('custom citations link the address to the highlighted text', () => {
@@ -114,5 +161,11 @@ test('custom citations link the address to the highlighted text', () => {
     quoteSnippet(a, page, { style: 'custom', template: '{author}: {title} <{url}>' }),
     '> some text\n\n— Jan Kowalski: *How Notes Work* \\<[https://example.com/post](https://example.com/post#:~:text=some%20text)\\>\n',
   );
-  assert.equal(sanitizeBackupSettings({ citationTemplate: '{title}' }).citationTemplate, '{title}');
+  assert.deepEqual(sanitizeBackupSettings({ citationTemplate: '{title}', citationDate: 'long', citationAuthor: 'last-initials', citationItalic: false }), {
+    citationTemplate: '{title}',
+    citationDate: 'long',
+    citationAuthor: 'last-initials',
+    citationItalic: false,
+  });
+  assert.equal(sanitizeBackupSettings({ citationDate: 'weird', citationAuthor: 1, citationItalic: 'no' }), null);
 });

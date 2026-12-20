@@ -105,31 +105,141 @@
   display: flex;
   flex: 1 0 100%;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
   min-width: 0;
   padding-left: 40px;
+}
+
+.setting-stacked > .citation-extra {
+  margin-left: 0;
 }
 
 .citation-custom {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
 }
 
-.citation-custom[hidden] {
+.citation-custom[hidden],
+.citation-warning[hidden] {
   display: none;
 }
 
+.citation-template-row {
+  display: flex;
+  align-self: stretch;
+  align-items: center;
+  gap: 8px;
+}
+
 .citation-template {
+  flex: 1 1 auto;
+  min-width: 0;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 12px;
 }
 
-.citation-preview {
+.citation-reset {
+  flex-shrink: 0;
+}
+
+.citation-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.citation-chip {
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-raised);
+  color: var(--on-surface);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  line-height: 18px;
+  cursor: pointer;
+  transition:
+    border-color var(--transition),
+    color var(--transition);
+}
+
+.citation-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.citation-chip:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ring);
+}
+
+.citation-custom > .setting-sublabel {
   margin: 0;
+}
+
+.citation-warning {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--warning);
+  font-size: 12px;
+  line-height: 17px;
+}
+
+.citation-warning p {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+}
+
+.citation-warning .icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.citation-field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.citation-field-label {
+  min-width: 56px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.citation-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
   padding: 8px 12px;
   border-radius: var(--radius-sm);
   background: var(--surface);
+}
+
+.citation-preview-row[hidden] {
+  display: none;
+}
+
+.citation-preview-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.citation-preview-label {
+  color: var(--subtle);
+  font-size: 11px;
+}
+
+.citation-preview-text {
+  margin: 0;
   color: var(--muted);
   font-size: 12px;
   line-height: 18px;
@@ -138,8 +248,4 @@
 
 .citation-preview .citation-url {
   color: var(--accent);
-}
-
-.setting-stacked > .citation-extra {
-  margin-left: 0;
 }
