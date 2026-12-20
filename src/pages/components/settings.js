@@ -6,7 +6,7 @@ import { clearFavicons, setSiteRule, setSiteTheme, siteRuleOf, updateSettings } 
 import { fileAccessKeys } from '../../shared/file-access.js';
 import { normalizePageTheme, normalizeTheme, siteThemeOf } from '../../shared/theme.js';
 import { shortcutNode } from '../../shared/keys.js';
-import { normalizeCitationStyle } from '../../shared/cite.js';
+import { citationOf, citationPieces, DEFAULT_TEMPLATE, TEMPLATE_MAX } from '../../shared/cite.js';
 import { segmented } from './segmented.js';
 import { liveSwatchPicker } from './swatch-picker.js';
 import { categoryEditor } from './category-editor.js';
@@ -33,6 +33,82 @@ function settingItem(iconName, label, sublabel, trailing, callout, { stacked = f
     callout &&
     h('p', { class: 'setting-callout' }, icon('info', { size: 12 }), h('span', null, callout)),
   );
+}
+
+const SAMPLE = () => ({
+  authors: ['Jan Kowalski'],
+  site: 'Example Blog',
+  title: t('citationSampleTitle'),
+  published: '2024-03-07',
+  accessed: new Date().toISOString().slice(0, 10),
+  url: 'https://example.com/notes',
+});
+
+function renderCitation(style, template) {
+  return citationPieces(style, { ...SAMPLE(), template }).map((p) =>
+    p.url ? h('span', { class: 'citation-url' }, p.label) : p.italic ? h('em', null, p.text) : p.text,
+  );
+}
+
+function citationSetting(settings, { compact, save }) {
+  let { style, template } = citationOf(settings);
+  const preview = h('p', { class: 'citation-preview', 'aria-live': 'polite' });
+  const draw = () => preview.replaceChildren('— ', ...renderCitation(style, template));
+
+  let timer = null;
+  const saveTemplate = () => {
+    clearTimeout(timer);
+    save({ citationTemplate: input.value.trim() ? input.value : '' });
+  };
+  const input = h('input', {
+    class: 'input citation-template',
+    type: 'text',
+    value: settings.citationTemplate || DEFAULT_TEMPLATE,
+    maxlength: TEMPLATE_MAX,
+    spellcheck: 'false',
+    'aria-label': t('citationTemplate'),
+    placeholder: DEFAULT_TEMPLATE,
+    oninput: () => {
+      template = input.value.trim() ? input.value : DEFAULT_TEMPLATE;
+      draw();
+      clearTimeout(timer);
+      timer = setTimeout(saveTemplate, 400);
+    },
+    onchange: () => saveTemplate(),
+  });
+  const custom = h(
+    'div',
+    { class: 'citation-custom', hidden: style !== 'custom' },
+    input,
+    h('p', { class: 'setting-sublabel' }, t('citationTemplateHint')),
+  );
+
+  const item = settingItem(
+    'copy',
+    t('settingCitation'),
+    compact ? null : t('settingCitationHint'),
+    segmented(
+      [
+        { value: 'link', label: t('citationLink') },
+        { value: 'apa', label: 'APA' },
+        { value: 'mla', label: 'MLA' },
+        { value: 'custom', label: t('citationCustom') },
+      ],
+      style,
+      (next) => {
+        style = next;
+        custom.hidden = style !== 'custom';
+        draw();
+        save({ citationStyle: style });
+      },
+      { ariaLabel: t('settingCitation') },
+    ),
+    null,
+    { stacked: compact },
+  );
+  item.append(h('div', { class: 'citation-extra' }, custom, preview));
+  draw();
+  return item;
 }
 
 export function settingsPanel(settings, { compact = false, site = null, siteName = null, siteAppLike = false, siteUnavailable = null, fileAccess = null } = {}) {
@@ -137,21 +213,7 @@ export function settingsPanel(settings, { compact = false, site = null, siteName
         (highlightStyle) => save({ highlightStyle }),
       ),
     ),
-    settingItem(
-      'copy',
-      t('settingCitation'),
-      compact ? null : t('settingCitationHint'),
-      segmented(
-        [
-          { value: 'link', label: t('citationLink') },
-          { value: 'apa', label: 'APA' },
-          { value: 'mla', label: 'MLA' },
-        ],
-        normalizeCitationStyle(settings.citationStyle),
-        (citationStyle) => save({ citationStyle }),
-        { ariaLabel: t('settingCitation') },
-      ),
-    ),
+    citationSetting(settings, { compact, save }),
     !compact &&
     settingItem(
       'globe',

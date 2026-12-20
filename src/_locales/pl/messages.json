@@ -208,10 +208,22 @@
     "message": "Kopiowany cytat"
   },
   "settingCitationHint": {
-    "message": "Jak zapisać źródło pod skopiowanym cytatem. APA i MLA dodają autora, nazwę strony i datę, jeśli strona je podaje."
+    "message": "Jak zapisać źródło pod skopiowanym cytatem. APA, MLA i własny szablon dodają autora, nazwę strony i datę, jeśli strona je podaje."
   },
   "citationLink": {
     "message": "Link"
+  },
+  "citationCustom": {
+    "message": "Własny"
+  },
+  "citationTemplate": {
+    "message": "Szablon cytowania"
+  },
+  "citationTemplateHint": {
+    "message": "Pola: {author}, {title}, {site}, {published}, {accessed}, {url}. Tekst w [ ] znika, gdy pole w środku jest puste."
+  },
+  "citationSampleTitle": {
+    "message": "Jak działają notatki"
   },
   "settingDefaultColor": {
     "message": "Domyślny kolor"

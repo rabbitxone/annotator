@@ -1,7 +1,19 @@
 import { hostnameOf, isFileUrl, pageName } from './url.js';
 
-export const CITATION_STYLES = ['link', 'apa', 'mla'];
+export const CITATION_STYLES = ['link', 'apa', 'mla', 'custom'];
 export const normalizeCitationStyle = (style) => (CITATION_STYLES.includes(style) ? style : 'link');
+
+export const TEMPLATE_MAX = 500;
+export const DEFAULT_TEMPLATE = '[{author}, ]{title}[, {site}][ ({published})]. {url}';
+export const TEMPLATE_FIELDS = ['author', 'title', 'site', 'published', 'accessed', 'url'];
+export const normalizeTemplate = (template) =>
+  typeof template === 'string' && template.trim() ? template.replace(/[\r\n]+/g, ' ').slice(0, TEMPLATE_MAX) : DEFAULT_TEMPLATE;
+
+// What a copied quote is cited with, from the settings.
+export const citationOf = (settings) => ({
+  style: normalizeCitationStyle(settings?.citationStyle),
+  template: normalizeTemplate(settings?.citationTemplate),
+});
 
 export const SOURCE_LIMITS = { author: 500, site: 300, published: 40, url: 8192 };
 
@@ -120,7 +132,7 @@ function mlaDate(date) {
 const endWith = (text, mark) => (/[.!?]$/.test(text) ? text : text + mark);
 const sameName = (a, b) => a && b && a.toLowerCase() === b.toLowerCase();
 
-export function citationFields(annotation, page) {
+export function citationFields(annotation, page, template) {
   const source = annotation?.source ?? {};
   const url = source.url || page.url;
   const site = source.site || (isFileUrl(url) ? '' : hostnameOf(url));
@@ -131,6 +143,7 @@ export function citationFields(annotation, page) {
     published: source.published ?? '',
     accessed: localIso(annotation?.createdAt ?? Date.now()),
     url,
+    template,
   };
 }
 
@@ -163,7 +176,47 @@ export function citationPieces(style, fields) {
     out.push({ text: `. Accessed ${mlaDate(accessed)}.` });
     return out;
   }
+  if (style === 'custom') return templatePieces(fields.template ?? DEFAULT_TEMPLATE, fields);
   return [{ url, label: title }];
+}
+
+// {field} is replaced by its value; [ ... ] is left out when a field inside it is empty.
+function templatePieces(template, fields) {
+  const values = {
+    author: fields.authors.join(', '),
+    title: fields.title,
+    site: fields.site,
+    published: fields.published,
+    accessed: fields.accessed,
+    url: fields.url,
+  };
+  const fill = (text) => {
+    const out = [];
+    let missing = false;
+    let last = 0;
+    for (const match of text.matchAll(/\{(\w+)\}/g)) {
+      if (match.index > last) out.push({ text: text.slice(last, match.index) });
+      last = match.index + match[0].length;
+      const name = match[1].toLowerCase();
+      if (!Object.hasOwn(values, name)) {
+        out.push({ text: match[0] });
+        continue;
+      }
+      if (!values[name]) missing = true;
+      else if (name === 'url') out.push({ url: values.url, label: values.url });
+      else out.push({ text: values[name], italic: name === 'title' || undefined });
+    }
+    if (last < text.length) out.push({ text: text.slice(last) });
+    return { out, missing };
+  };
+  const pieces = [];
+  for (const part of template.split(/(\[[^\[\]]*\])/)) {
+    if (!part) continue;
+    const optional = part.startsWith('[') && part.endsWith(']');
+    const { out, missing } = fill(optional ? part.slice(1, -1) : part);
+    if (!(optional && missing)) pieces.push(...out);
+  }
+  return pieces.filter((p) => p.url || p.text);
 }
 
 export function citationText(style, fields) {

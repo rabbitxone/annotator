@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { citationFields, citationText, normalizeCitationStyle, normalizePublished, sanitizeSource, splitAuthors } from '../../src/shared/cite.js';
+import { citationFields, citationOf, citationText, DEFAULT_TEMPLATE, normalizeCitationStyle, normalizePublished, sanitizeSource, splitAuthors } from '../../src/shared/cite.js';
 import { parseBackup, quoteSnippet, sanitizeBackupSettings } from '../../src/shared/exchange.js';
 
 const createdAt = Date.UTC(2026, 11, 20, 12);
@@ -92,4 +92,27 @@ test('sources and the citation style survive a backup round trip', () => {
   assert.deepEqual(pages[0].annotations[0].source, source);
   assert.equal(settings.citationStyle, 'mla');
   assert.equal(sanitizeBackupSettings({ citationStyle: 'harvard' }), null);
+});
+
+test('custom templates fill fields and drop [optional] parts that are empty', () => {
+  const custom = (template, source) => citationText('custom', citationFields(annotation(source), page, template));
+  const source = { author: 'Jan Kowalski', site: 'Example Blog', published: '2024-03-07' };
+  assert.equal(custom(DEFAULT_TEMPLATE, source), 'Jan Kowalski, How Notes Work, Example Blog (2024-03-07). https://example.com/post');
+  assert.equal(custom(DEFAULT_TEMPLATE, null), 'How Notes Work, example.com. https://example.com/post');
+  assert.equal(custom('{title} — {accessed} {unknown}', null), 'How Notes Work — 2026-12-20 {unknown}');
+  assert.equal(custom('[by {author}] {title}', { site: 'X' }), ' How Notes Work');
+});
+
+test('the citation setting falls back to the default template', () => {
+  assert.deepEqual(citationOf({}), { style: 'link', template: DEFAULT_TEMPLATE });
+  assert.deepEqual(citationOf({ citationStyle: 'custom', citationTemplate: '{title}\n{url}' }), { style: 'custom', template: '{title} {url}' });
+});
+
+test('custom citations link the address to the highlighted text', () => {
+  const a = annotation({ author: 'Jan Kowalski' });
+  assert.equal(
+    quoteSnippet(a, page, { style: 'custom', template: '{author}: {title} <{url}>' }),
+    '> some text\n\n— Jan Kowalski: *How Notes Work* \\<[https://example.com/post](https://example.com/post#:~:text=some%20text)\\>\n',
+  );
+  assert.equal(sanitizeBackupSettings({ citationTemplate: '{title}' }).citationTemplate, '{title}');
 });

@@ -36,7 +36,7 @@ No account, no server, no tracking. Notes are kept in your browser's extension s
 - **Categories**: up to 60 colors, renamed, reordered and picked by key
 - **Markdown in notes**: bold, italics, code, lists and links
 - **Lost notes** you can pin to the new text when a page changes
-- **Copy quote with link** that scrolls to the text, even without the extension, or as an APA or MLA citation with the author, site and date
+- **Copy quote with link** that scrolls to the text, even without the extension, or as an APA, MLA or your own citation with the author, site and date
 - **Export** to JSON (full backup, importable), Markdown or CSV
 - **Dark theme** for the popup, dashboard and windows on pages
 - **Local HTML files** once file access is allowed in the browser

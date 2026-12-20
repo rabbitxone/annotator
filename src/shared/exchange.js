@@ -1,5 +1,5 @@
 import { isValidCategoryId, sanitizeStoredCategories } from './categories.js';
-import { citationFields, citationPieces, CITATION_STYLES, sanitizeSource } from './cite.js';
+import { citationFields, citationPieces, CITATION_STYLES, normalizeTemplate, sanitizeSource, TEMPLATE_MAX } from './cite.js';
 import { colorById, getCategories } from './constants.js';
 import { PAGE_THEMES, SITE_THEMES, THEMES } from './theme.js';
 import { normalizeUrl, pageName, siteLabel, sourceOf } from './url.js';
@@ -95,6 +95,9 @@ export function sanitizeBackupSettings(raw) {
   if (THEMES.includes(raw.theme)) out.theme = raw.theme;
   if (PAGE_THEMES.includes(raw.pageTheme)) out.pageTheme = raw.pageTheme;
   if (CITATION_STYLES.includes(raw.citationStyle)) out.citationStyle = raw.citationStyle;
+  if (typeof raw.citationTemplate === 'string' && raw.citationTemplate.trim() && raw.citationTemplate.length <= TEMPLATE_MAX) {
+    out.citationTemplate = normalizeTemplate(raw.citationTemplate);
+  }
   if (raw.siteRules && typeof raw.siteRules === 'object' && !Array.isArray(raw.siteRules)) {
     out.siteRules = Object.fromEntries(
       Object.entries(raw.siteRules)
@@ -357,8 +360,8 @@ export function toMarkdown(groups, labels = {}, { groupBy = 'page', now = Date.n
   return out.join('\n\n') + '\n';
 }
 
-function markdownCitation(style, annotation, page) {
-  return citationPieces(style, citationFields(annotation, page))
+function markdownCitation({ style, template }, annotation, page) {
+  return citationPieces(style, citationFields(annotation, page, template))
     .map((p) => {
       if (p.url) return mdLink(p.label, p.url === page.url ? textFragmentUrl(page.url, annotation.quote?.exact) : p.url);
       const text = escapeMarkdown(p.text);
@@ -367,10 +370,11 @@ function markdownCitation(style, annotation, page) {
     .join('');
 }
 
-export function quoteSnippet(annotation, page, style = 'link') {
+// citation is a style name or { style, template } from citationOf(settings).
+export function quoteSnippet(annotation, page, citation = 'link') {
   const parts = [blockquote(annotation.quote?.exact ?? '')];
   if (annotation.note?.trim()) parts.push(safeNote(annotation.note.trim()));
-  return `${parts.join('\n\n')}\n\n— ${markdownCitation(style, annotation, page)}\n`;
+  return `${parts.join('\n\n')}\n\n— ${markdownCitation(typeof citation === 'string' ? { style: citation } : citation ?? {}, annotation, page)}\n`;
 }
 
 export const CSV_SEPARATORS = { comma: ',', semicolon: ';' };

@@ -87,6 +87,7 @@ export const DEFAULT_SETTINGS = {
   theme: 'system',
   pageTheme: 'auto',
   citationStyle: 'link',
+  citationTemplate: '',
   siteThemes: {},
   siteRules: {},
 };

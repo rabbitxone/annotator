@@ -208,10 +208,22 @@
     "message": "Copied quote"
   },
   "settingCitationHint": {
-    "message": "How the source is written under a copied quote. APA and MLA add the author, site and date when the page lists them."
+    "message": "How the source is written under a copied quote. APA, MLA and your own template add the author, site and date when the page lists them."
   },
   "citationLink": {
     "message": "Link"
+  },
+  "citationCustom": {
+    "message": "Custom"
+  },
+  "citationTemplate": {
+    "message": "Citation template"
+  },
+  "citationTemplateHint": {
+    "message": "Fields: {author}, {title}, {site}, {published}, {accessed}, {url}. Text in [ ] is left out when a field inside it is empty."
+  },
+  "citationSampleTitle": {
+    "message": "How Notes Work"
   },
   "settingDefaultColor": {
     "message": "Default color"

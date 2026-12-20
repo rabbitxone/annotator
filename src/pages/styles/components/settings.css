@@ -100,3 +100,46 @@
   flex: none;
   padding: 0 8px;
 }
+
+.citation-extra {
+  display: flex;
+  flex: 1 0 100%;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding-left: 40px;
+}
+
+.citation-custom {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.citation-custom[hidden] {
+  display: none;
+}
+
+.citation-template {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+}
+
+.citation-preview {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+
+.citation-preview .citation-url {
+  color: var(--accent);
+}
+
+.setting-stacked > .citation-extra {
+  margin-left: 0;
+}
