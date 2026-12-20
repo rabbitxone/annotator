@@ -86,6 +86,7 @@ export const DEFAULT_SETTINGS = {
   pageIcons: true,
   theme: 'system',
   pageTheme: 'auto',
+  citationStyle: 'link',
   siteThemes: {},
   siteRules: {},
 };

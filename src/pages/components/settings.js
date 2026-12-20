@@ -6,6 +6,7 @@ import { clearFavicons, setSiteRule, setSiteTheme, siteRuleOf, updateSettings } 
 import { fileAccessKeys } from '../../shared/file-access.js';
 import { normalizePageTheme, normalizeTheme, siteThemeOf } from '../../shared/theme.js';
 import { shortcutNode } from '../../shared/keys.js';
+import { normalizeCitationStyle } from '../../shared/cite.js';
 import { segmented } from './segmented.js';
 import { liveSwatchPicker } from './swatch-picker.js';
 import { categoryEditor } from './category-editor.js';
@@ -136,6 +137,21 @@ export function settingsPanel(settings, { compact = false, site = null, siteName
         (highlightStyle) => save({ highlightStyle }),
       ),
     ),
+    settingItem(
+      'copy',
+      t('settingCitation'),
+      compact ? null : t('settingCitationHint'),
+      segmented(
+        [
+          { value: 'link', label: t('citationLink') },
+          { value: 'apa', label: 'APA' },
+          { value: 'mla', label: 'MLA' },
+        ],
+        normalizeCitationStyle(settings.citationStyle),
+        (citationStyle) => save({ citationStyle }),
+        { ariaLabel: t('settingCitation') },
+      ),
+    ),
     !compact &&
     settingItem(
       'globe',
@@ -256,5 +272,5 @@ export function categoriesPanel(settings, { counts, onChange, onDelete }) {
 }
 
 export function privacyNote() {
-  return notice({ tone: 'accent', iconName: 'shield', title: t('privacyTitle'), text: t('privacyText'), className: 'privacy-note' });
+  return notice({ tone: 'accent', title: t('privacyTitle'), text: t('privacyText'), className: 'privacy-note' });
 }

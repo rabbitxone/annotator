@@ -51,7 +51,7 @@ export function card(annotation, page, extra) {
     query: state.query,
     onSave: (patch) => updateAnnotation(page.url, annotation.id, patch),
     onDelete: () => confirmAndDelete([{ annotation, page }]),
-    onCopy: () => copyText(quoteSnippet(annotation, page)),
+    onCopy: () => copyText(quoteSnippet(annotation, page, state.settings?.citationStyle)),
     onEditingChange: setEditing,
     ...extra,
   });

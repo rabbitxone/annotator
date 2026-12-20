@@ -1,4 +1,5 @@
 import { isValidCategoryId, sanitizeStoredCategories } from './categories.js';
+import { citationFields, citationPieces, CITATION_STYLES, sanitizeSource } from './cite.js';
 import { colorById, getCategories } from './constants.js';
 import { PAGE_THEMES, SITE_THEMES, THEMES } from './theme.js';
 import { normalizeUrl, pageName, siteLabel, sourceOf } from './url.js';
@@ -53,6 +54,8 @@ function cleanAnnotation(raw, now) {
   }
   const originalQuote = str(raw.originalQuote, IMPORT_LIMITS.quote);
   if (originalQuote.trim()) annotation.originalQuote = originalQuote;
+  const source = sanitizeSource(raw.source);
+  if (source) annotation.source = source;
   return annotation;
 }
 
@@ -91,6 +94,7 @@ export function sanitizeBackupSettings(raw) {
   if (isValidCategoryId(raw.defaultColor)) out.defaultColor = raw.defaultColor;
   if (THEMES.includes(raw.theme)) out.theme = raw.theme;
   if (PAGE_THEMES.includes(raw.pageTheme)) out.pageTheme = raw.pageTheme;
+  if (CITATION_STYLES.includes(raw.citationStyle)) out.citationStyle = raw.citationStyle;
   if (raw.siteRules && typeof raw.siteRules === 'object' && !Array.isArray(raw.siteRules)) {
     out.siteRules = Object.fromEntries(
       Object.entries(raw.siteRules)
@@ -353,10 +357,20 @@ export function toMarkdown(groups, labels = {}, { groupBy = 'page', now = Date.n
   return out.join('\n\n') + '\n';
 }
 
-export function quoteSnippet(annotation, page) {
+function markdownCitation(style, annotation, page) {
+  return citationPieces(style, citationFields(annotation, page))
+    .map((p) => {
+      if (p.url) return mdLink(p.label, p.url === page.url ? textFragmentUrl(page.url, annotation.quote?.exact) : p.url);
+      const text = escapeMarkdown(p.text);
+      return p.italic && text.trim() ? `*${text}*` : text;
+    })
+    .join('');
+}
+
+export function quoteSnippet(annotation, page, style = 'link') {
   const parts = [blockquote(annotation.quote?.exact ?? '')];
   if (annotation.note?.trim()) parts.push(safeNote(annotation.note.trim()));
-  return `${parts.join('\n\n')}\n\n— ${mdLink(pageName(page), textFragmentUrl(page.url, annotation.quote?.exact))}\n`;
+  return `${parts.join('\n\n')}\n\n— ${markdownCitation(style, annotation, page)}\n`;
 }
 
 export const CSV_SEPARATORS = { comma: ',', semicolon: ';' };

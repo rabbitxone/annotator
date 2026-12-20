@@ -204,6 +204,15 @@
   "styleUnderline": {
     "message": "Underline"
   },
+  "settingCitation": {
+    "message": "Copied quote"
+  },
+  "settingCitationHint": {
+    "message": "How the source is written under a copied quote. APA and MLA add the author, site and date when the page lists them."
+  },
+  "citationLink": {
+    "message": "Link"
+  },
   "settingDefaultColor": {
     "message": "Default color"
   },

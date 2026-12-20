@@ -1,5 +1,6 @@
 import { api } from './api.js';
 import { DEFAULT_SETTINGS, PAGE_KEY_PREFIX, SCHEMA_VERSION } from './constants.js';
+import { normalizeCitationStyle } from './cite.js';
 import { mergePage } from './exchange.js';
 import { migrateLegacy } from './migrate.js';
 import { normalizePageTheme, normalizeSiteTheme, normalizeTheme } from './theme.js';
@@ -245,7 +246,8 @@ export async function relocatePages(moves) {
   for (const { from, to } of moves) {
     const page = all[pageKey(from)];
     if (!page || !Array.isArray(page.annotations)) continue;
-    const incoming = { ...page, url: to };
+    const annotations = page.annotations.map((a) => (a.source?.url === from ? { ...a, source: { ...a.source, url: to } } : a));
+    const incoming = { ...page, url: to, annotations };
     const existing = writes[pageKey(to)] ?? (leaving.has(pageKey(to)) ? null : validPage(all[pageKey(to)]));
     if (existing) merged++;
     writes[pageKey(to)] = existing ? mergePage(existing, incoming).page : incoming;
@@ -303,6 +305,7 @@ function withDefaults(stored) {
   }
   settings.theme = normalizeTheme(settings.theme);
   settings.pageTheme = normalizePageTheme(settings.pageTheme);
+  settings.citationStyle = normalizeCitationStyle(settings.citationStyle);
   const themes = settings.siteThemes;
   settings.siteThemes = themes && typeof themes === 'object' && !Array.isArray(themes) ? themes : {};
   return settings;

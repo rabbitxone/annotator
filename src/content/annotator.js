@@ -11,6 +11,7 @@ import { normalizeUrl, siteKey } from '../shared/url.js';
 import { uuid } from '../shared/uuid.js';
 import { buildIndex, describeRange, resolve, resolveFuzzy, UI_HOST_TAG } from './anchoring.js';
 import { collectSignals, isAppLike, isSelectionAnnotatable } from './context.js';
+import { readSource } from './source.js';
 import {
   applyHighlightStyle,
   boundsOf,
@@ -99,7 +100,7 @@ export function startAnnotator(env) {
     },
     onCopy: (id) => {
       const a = annotations.find((x) => x.id === id);
-      return a ? copyText(quoteSnippet(a, currentPage()), ui.shadowRoot()) : false;
+      return a ? copyText(quoteSnippet(a, currentPage(), settings?.citationStyle), ui.shadowRoot()) : false;
     },
     onDelete: (id) => {
       removeLocal([id]);
@@ -146,6 +147,14 @@ export function startAnnotator(env) {
   });
 
   const pageTitle = () => document.title.slice(0, 1000);
+  const sourceFor = (url) => {
+    try {
+      const source = readSource(document, url);
+      return source ? { source } : {};
+    } catch {
+      return {};
+    }
+  };
   const currentPage = () => ({ url: pageUrl, title: pageTitle() });
 
   let faviconAskedFor = null;
@@ -384,6 +393,7 @@ export function startAnnotator(env) {
         color,
         note: '',
         ...described.selector,
+        ...sourceFor(pageUrl),
         createdAt: now,
         updatedAt: now,
       };

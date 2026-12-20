@@ -116,7 +116,7 @@ function cardFor({ annotation, page }, showSource) {
     selected: state.selected.has(key),
     query: state.query,
     onGo: () => openNote(page, annotation.id),
-    onCopy: () => copyText(quoteSnippet(annotation, page)),
+    onCopy: () => copyText(quoteSnippet(annotation, page, state.settings?.citationStyle)),
     onSave: (patch) => updateAnnotation(page.url, annotation.id, patch),
     onDelete: () => confirmAndDelete([{ annotation, page }]),
     onSelect: (checked) => {
