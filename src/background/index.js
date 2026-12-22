@@ -49,6 +49,8 @@ api.runtime.onInstalled.addListener(async (details) => {
 });
 api.runtime.onStartup.addListener(() => createMenus().catch(() => { }));
 
+const openTemplate = () => api.tabs.create({ url: api.runtime.getURL('dashboard.html#citation') }).catch(() => { });
+
 async function sendToTab(tabId, message) {
   try {
     return await api.tabs.sendMessage(tabId, message, { frameId: 0 });
@@ -176,6 +178,7 @@ const deps = {
   saveFavicon,
   faviconSupported,
   openAndGo,
+  openTemplate,
 };
 
 api.runtime.onMessage.addListener((message, sender, sendResponse) => handleMessage(message, sender, sendResponse, deps));

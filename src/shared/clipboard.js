@@ -17,3 +17,26 @@ export async function copyText(text, root = document.body) {
     area.remove();
   }
 }
+
+export async function copyRich({ text, html }, root = document.body) {
+  try {
+    const type = (mime, value) => new Blob([value], { type: mime });
+    await navigator.clipboard.write([new ClipboardItem({ 'text/plain': type('text/plain', text), 'text/html': type('text/html', html) })]);
+    return true;
+  } catch { }
+  let done = false;
+  const fill = (e) => {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    e.clipboardData.setData('text/plain', text);
+    e.clipboardData.setData('text/html', html);
+    done = true;
+  };
+  window.addEventListener('copy', fill, true);
+  try {
+    document.execCommand('copy');
+  } catch { } finally {
+    window.removeEventListener('copy', fill, true);
+  }
+  return done || copyText(text, root);
+}

@@ -2,7 +2,15 @@ import { h } from '../../../shared/dom.js';
 import { t } from '../../../shared/i18n.js';
 import { LINKS } from '../../../shared/links.js';
 import { aboutLinks, versionLabel } from '../../components/about-links.js';
-import { categoriesPanel, dataPanel, privacyNote, settingsPanel, shortcutsPanel } from '../../components/settings.js';
+import {
+  appearancePanel,
+  categoriesPanel,
+  citationPanel,
+  dataPanel,
+  highlightingPanel,
+  privacyNote,
+  shortcutsPanel,
+} from '../../components/settings.js';
 import { deleteCategory, importBackup, openRelocate, saveCategories } from '../data.js';
 import { openExport } from '../export.js';
 import { stopWatching } from '../load-more.js';
@@ -32,7 +40,9 @@ function about() {
 
 const SECTIONS = [
   ['appearance', 'settingsAppearance'],
+  ['highlighting', 'settingsHighlighting'],
   ['categories', 'settingsCategories'],
+  ['citation', 'settingsCitation'],
   ['shortcuts', 'settingsShortcuts'],
   ['data', 'settingsData'],
 ];
@@ -62,9 +72,13 @@ export function settingsView() {
         'div',
         { class: 'settings-layout' },
         title('appearance'),
-        settingsPanel(state.settings, { fileAccess: state.fileAccess }),
+        appearancePanel(state.settings),
+        title('highlighting'),
+        highlightingPanel(state.settings, { fileAccess: state.fileAccess }),
         title('categories'),
         categoriesPanel(state.settings, { counts: categoryCounts(), onChange: saveCategories, onDelete: deleteCategory }),
+        title('citation'),
+        citationPanel(state.settings),
         title('shortcuts'),
         shortcutsPanel(),
         title('data'),

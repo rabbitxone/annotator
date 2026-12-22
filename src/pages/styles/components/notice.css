@@ -113,10 +113,6 @@
   line-height: 18px;
 }
 
-.privacy-note .notice-title .icon {
-  margin-top: 1px;
-}
-
 .privacy-note .notice-text {
   color: var(--accent-on-soft);
   font-size: 12px;

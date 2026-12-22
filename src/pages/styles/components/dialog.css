@@ -30,6 +30,11 @@
 }
 
 
+.dialog[data-resizing],
+.dialog[data-resizing] .dialog-body {
+  overflow: hidden;
+}
+
 .dialog-head {
   flex-shrink: 0;
   padding: 13px 17px 11px;

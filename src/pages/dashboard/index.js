@@ -6,7 +6,7 @@ import { enter } from '../../shared/motion.js';
 import { followTheme } from '../../shared/page-theme.js';
 import { loadSupportPrompt } from '../../shared/support-prompt.js';
 import { installTooltips } from '../../shared/tooltip.js';
-import { ensureMigrated, getSettings, listPages, onStoreChange } from '../../shared/store.js';
+import { ensureMigrated, getSettings, listPages, onlyCitationChanged, onStoreChange } from '../../shared/store.js';
 import { fileAccessAllowed } from '../../shared/file-access.js';
 import { aboutLinks, versionLabel } from '../components/about-links.js';
 import { privacyNote } from '../components/settings.js';
@@ -61,6 +61,10 @@ async function recheckFileAccess() {
   rerenderSettings();
 }
 
+function showCitation() {
+  if (location.hash === '#citation') document.getElementById('settings-citation')?.scrollIntoView({ block: 'start' });
+}
+
 function installRouting() {
   window.addEventListener('hashchange', () => {
     readRoute();
@@ -70,6 +74,7 @@ function installRouting() {
     window.scrollTo({ top: 0 });
     renderNotices();
     enter($('content'));
+    showCitation();
   });
   $('back').addEventListener('click', () => {
     location.hash = 'pages';
@@ -116,18 +121,20 @@ async function init() {
   document.addEventListener('visibilitychange', recheckFileAccess);
 
   installRouting();
+  showCitation();
   installSearch();
   installUndoShortcut();
   installBulkBar();
   $('export').addEventListener('click', () => openExport());
 
   onStoreChange(({ pages, settings }) => {
+    const quiet = settings && onlyCitationChanged(state.settings, settings);
     if (settings) {
       state.settings = settings;
       applyCategories(settings);
     }
     if (pages.size) applyPageChanges(pages);
-    if (pages.size || (settings && state.view !== 'settings')) redraw();
+    if (pages.size || (settings && !quiet && state.view !== 'settings')) redraw();
   });
 }
 

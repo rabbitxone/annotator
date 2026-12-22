@@ -3,7 +3,8 @@ import { applyCategories } from '../shared/apply-categories.js';
 import { categoryForKey } from '../shared/categories.js';
 import { copyText } from '../shared/clipboard.js';
 import { getCategories } from '../shared/constants.js';
-import { quoteSnippet, toMarkdown } from '../shared/exchange.js';
+import { openCopyMenu } from '../shared/copy-menu.js';
+import { toMarkdown } from '../shared/exchange.js';
 import { exportLabels } from '../shared/export-labels.js';
 import { needsFavicon } from '../shared/favicon.js';
 import { siteRuleOf } from '../shared/store.js';
@@ -11,6 +12,7 @@ import { normalizeUrl, siteKey } from '../shared/url.js';
 import { uuid } from '../shared/uuid.js';
 import { buildIndex, describeRange, resolve, resolveFuzzy, UI_HOST_TAG } from './anchoring.js';
 import { collectSignals, isAppLike, isSelectionAnnotatable } from './context.js';
+import { readSource } from './source.js';
 import {
   applyHighlightStyle,
   boundsOf,
@@ -52,6 +54,7 @@ export function startAnnotator(env) {
     setLost,
     setPageNote,
     updateAnnotation,
+    updateSettings,
   } = env.store;
   const address = env.address ?? (() => normalizeUrl(location.href));
   const allows = env.allows ?? (() => true);
@@ -97,9 +100,21 @@ export function startAnnotator(env) {
       updateAnnotation(pageUrl, id, { note }).catch(logSaveError);
       refreshPanel();
     },
-    onCopy: (id) => {
+    onCopy: (id, anchor, note, onCopied) => {
       const a = annotations.find((x) => x.id === id);
-      return a ? copyText(quoteSnippet(a, currentPage()), ui.shadowRoot()) : false;
+      if (!a) return;
+      openCopyMenu(anchor, {
+        root: ui.shadowRoot(),
+        annotation: { ...a, note, ...(a.source ? {} : sourceFor(pageUrl)) },
+        page: currentPage(),
+        settings,
+        save: (patch) => {
+          Object.assign(settings, patch);
+          updateSettings?.(patch);
+        },
+        openTemplate: () => api.runtime.sendMessage({ type: 'open-template' }).catch(() => { }),
+        onCopied,
+      });
     },
     onDelete: (id) => {
       removeLocal([id]);
@@ -146,6 +161,14 @@ export function startAnnotator(env) {
   });
 
   const pageTitle = () => document.title.slice(0, 1000);
+  const sourceFor = (url) => {
+    try {
+      const source = readSource(document, url);
+      return source ? { source } : {};
+    } catch {
+      return {};
+    }
+  };
   const currentPage = () => ({ url: pageUrl, title: pageTitle() });
 
   let faviconAskedFor = null;
@@ -384,6 +407,7 @@ export function startAnnotator(env) {
         color,
         note: '',
         ...described.selector,
+        ...sourceFor(pageUrl),
         createdAt: now,
         updatedAt: now,
       };

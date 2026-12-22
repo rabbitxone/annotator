@@ -6,7 +6,7 @@ import { hydrateIcons } from '../../shared/icons.js';
 import { enter } from '../../shared/motion.js';
 import { followTheme } from '../../shared/page-theme.js';
 import { loadSupportPrompt } from '../../shared/support-prompt.js';
-import { ensureMigrated, getPage, getSettings, onStoreChange } from '../../shared/store.js';
+import { ensureMigrated, getPage, getSettings, onlyCitationChanged, onStoreChange } from '../../shared/store.js';
 import { installTooltips } from '../../shared/tooltip.js';
 import { isFileUrl, isPdfUrl, normalizeUrl, unwrapReaderUrl } from '../../shared/url.js';
 import { aboutLinks } from '../components/about-links.js';
@@ -128,12 +128,13 @@ async function init() {
   installEvents();
 
   onStoreChange(({ pages, settings }) => {
+    const quiet = settings && onlyCitationChanged(state.settings, settings);
     if (settings) {
       state.settings = settings;
       applyCategories(settings);
     }
     if (pages.size) applyPageChanges(pages);
-    if (!pages.size && state.tab === 'settings') return;
+    if (!pages.size && (quiet || state.tab === 'settings')) return;
     renderSoon();
   });
 }

@@ -204,6 +204,90 @@
   "styleUnderline": {
     "message": "Podkreślenie"
   },
+  "settingCitation": {
+    "message": "Własny szablon"
+  },
+  "settingCitationHint": {
+    "message": "Ułóż pola i stwórz własny format cytowania"
+  },
+  "citationLink": {
+    "message": "Link"
+  },
+  "citationCustom": {
+    "message": "Własny"
+  },
+  "citationEdit": {
+    "message": "Edytuj szablon"
+  },
+  "citationTemplate": {
+    "message": "Szablon cytowania"
+  },
+  "citationCard_author": {
+    "message": "Autor"
+  },
+  "citationCard_title": {
+    "message": "Tytuł"
+  },
+  "citationCard_site": {
+    "message": "Strona"
+  },
+  "citationCard_published": {
+    "message": "Data publikacji"
+  },
+  "citationCard_accessed": {
+    "message": "Data dostępu"
+  },
+  "citationCard_url": {
+    "message": "Link"
+  },
+  "citationCardsHint": {
+    "message": "Przeciągaj pola, aby zmienić ich kolejność. Przeciągnij poza ramkę, aby usunąć, lub wybierz pole poniżej ramki, aby je dodać. Kliknij pole, aby zmienić sposób jego wyświetlania."
+  },
+  "citationDisplayAs": {
+    "message": "Sposób wyświetlania"
+  },
+  "citationDragRemove": {
+    "message": "Puść, aby usunąć"
+  },
+  "citationCardKeys": {
+    "message": "Do poruszania się używaj strzałek"
+  },
+  "citationBefore": {
+    "message": "Tekst przed"
+  },
+  "citationAfter": {
+    "message": "Tekst po"
+  },
+  "citationMoveEarlier": {
+    "message": "Przesuń wcześniej"
+  },
+  "citationMoveLater": {
+    "message": "Przesuń dalej"
+  },
+  "citationRemove": {
+    "message": "Usuń pole"
+  },
+  "citationEmpty": {
+    "message": "Dodaj co najmniej jedno pole."
+  },
+  "citationNoUrl": {
+    "message": "Bez pola Link cytowanie nie będzie prowadzić do strony. Na pewno nie chcesz go dodać?"
+  },
+  "citationSampleTitle": {
+    "message": "Jak działają notatki"
+  },
+  "citationReset": {
+    "message": "Przywróć domyślny"
+  },
+  "citationItalic": {
+    "message": "Tytuł kursywą"
+  },
+  "citationPreviewFull": {
+    "message": "Strona z autorem i datą"
+  },
+  "citationPreviewBare": {
+    "message": "Strona bez nich"
+  },
   "settingDefaultColor": {
     "message": "Domyślny kolor"
   },
@@ -252,7 +336,13 @@
     }
   },
   "settingsAppearance": {
-    "message": "Wygląd i działanie"
+    "message": "Wygląd"
+  },
+  "settingsHighlighting": {
+    "message": "Zaznaczanie"
+  },
+  "settingsCitation": {
+    "message": "Cytowanie"
   },
   "aboutText": {
     "message": "Otwartoźródłowe, prywatne notatki na stronach"
@@ -297,7 +387,7 @@
     "message": "Kopiuj"
   },
   "actionCopyQuote": {
-    "message": "Kopiuj cytat z linkiem"
+    "message": "Kopiuj cytat"
   },
   "actionUndo": {
     "message": "Cofnij"
@@ -345,6 +435,21 @@
   },
   "pageNoteAdd": {
     "message": "Dodaj notatkę do całej strony"
+  },
+  "copyFormat": {
+    "message": "Format źródła"
+  },
+  "copyCited": {
+    "message": "Cytat ze źródłem"
+  },
+  "copyQuoteOnly": {
+    "message": "Sam cytat"
+  },
+  "copySourceOnly": {
+    "message": "Samo źródło"
+  },
+  "copyWithNote": {
+    "message": "Dołącz notatkę do cytatu"
   },
   "toastCopied": {
     "message": "Skopiowano do schowka"
@@ -454,7 +559,7 @@
     }
   },
   "whatsNewShort": {
-    "message": "Ciemny motyw."
+    "message": "Kopiowanie cytatów z przypisem."
   },
   "whatsNewDismiss": {
     "message": "Rozumiem"
@@ -1230,7 +1335,13 @@
     "message": "Przypnij tutaj"
   },
   "whatsNewItem1": {
-    "message": "Ciemny motyw: wybierz go dla popupu i pulpitu, a okna na stronach dopasuj do każdej strony albo ustaw osobno dla wybranej witryny."
+    "message": "Szybko kopiuj do swoich notatek gotowe cytaty w formacie APA lub MLA."
+  },
+  "whatsNewItem2": {
+    "message": "…albo stwórz własny format cytowania w Ustawienia → Cytowanie."
+  },
+  "whatsNewItem3": {
+    "message": "Menu kopiowania ma teraz opcje cytowania."
   },
   "cardOriginalLabel": {
     "message": "Pierwotnie:"

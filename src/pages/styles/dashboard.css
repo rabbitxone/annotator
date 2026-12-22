@@ -600,6 +600,16 @@ body[data-view='settings'] :is(#notices, #whats-new) {
   box-shadow: inset 0 0 0 1px var(--swatch-edge);
 }
 
+:root[data-theme='dark'] .bulk-box .btn-danger {
+  border-color: transparent;
+  background: var(--inverse-danger);
+  color: var(--on-danger);
+}
+
+:root[data-theme='dark'] .bulk-box .btn-danger:hover {
+  background: var(--inverse-danger-hover);
+}
+
 .bulk-box .dropdown {
   border-color: transparent;
   background: color-mix(in srgb, var(--on-inverse) 10%, transparent);
@@ -619,6 +629,16 @@ body:has(.bulk-bar[data-open]) .toast {
 @media (max-width: 760px) {
   body {
     --sidebar-width: 0px;
+  }
+
+  .bulk-box,
+  .bulk-actions {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .bulk-divider {
+    display: none;
   }
 
   .app {
@@ -681,5 +701,15 @@ body:has(.bulk-bar[data-open]) .toast {
   .page-row-meta .page-row-colors,
   .page-row-meta > :last-child {
     display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .setting-item:has(> :is(.segmented, .setting-buttons)) > .setting-info {
+    flex-basis: 100%;
+  }
+
+  .setting-item > :is(.segmented, .setting-buttons) {
+    margin-left: 40px;
   }
 }

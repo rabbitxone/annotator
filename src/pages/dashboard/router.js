@@ -11,7 +11,10 @@ export function readRoute() {
   } catch {
     hash = '';
   }
-  if (hash.startsWith('page=')) {
+  if (hash === 'citation') {
+    state.view = 'settings';
+    state.pageUrl = null;
+  } else if (hash.startsWith('page=')) {
     state.view = 'page';
     state.pageUrl = hash.slice(5);
   } else {

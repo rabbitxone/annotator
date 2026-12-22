@@ -6,6 +6,7 @@ import { clearFavicons, setSiteRule, setSiteTheme, siteRuleOf, updateSettings } 
 import { fileAccessKeys } from '../../shared/file-access.js';
 import { normalizePageTheme, normalizeTheme, siteThemeOf } from '../../shared/theme.js';
 import { shortcutNode } from '../../shared/keys.js';
+import { citationSetting } from './citation-setting.js';
 import { segmented } from './segmented.js';
 import { liveSwatchPicker } from './swatch-picker.js';
 import { categoryEditor } from './category-editor.js';
@@ -34,19 +35,63 @@ function settingItem(iconName, label, sublabel, trailing, callout, { stacked = f
   );
 }
 
-export function settingsPanel(settings, { compact = false, site = null, siteName = null, siteAppLike = false, siteUnavailable = null, fileAccess = null } = {}) {
-  const save = (patch) => updateSettings(patch);
-  let current = settings.defaultColor;
+const panel = (...items) => h('div', { class: 'settings-panel' }, ...items);
 
-  return h(
-    'div',
-    { class: 'settings-panel' },
-    settingItem(
-      'highlighter',
-      t('settingToolbar'),
-      t('settingToolbarHint'),
-      toggle(settings.selectionToolbar, t('settingToolbar'), (selectionToolbar) => save({ selectionToolbar })),
+const toolbarItem = (settings) =>
+  settingItem(
+    'highlighter',
+    t('settingToolbar'),
+    t('settingToolbarHint'),
+    toggle(settings.selectionToolbar, t('settingToolbar'), (selectionToolbar) => updateSettings({ selectionToolbar })),
+  );
+
+const fileAccessItem = (fileAccess) =>
+  fileAccess !== null &&
+  settingItem(
+    'folder',
+    t('settingFileAccess'),
+    fileAccess ? t('settingFileAccessOn') : t(fileAccessKeys.off),
+    fileAccess
+      ? h('span', { class: 'badge badge-accent' }, icon('tick', { size: 12 }), t('settingFileAccessAllowed'))
+      : fileAccessButton(),
+    null,
+    { stacked: !fileAccess },
+  );
+
+const styleItem = (settings) =>
+  settingItem(
+    'underline',
+    t('settingStyle'),
+    null,
+    segmented(
+      [
+        { value: 'background', label: t('styleBackground') },
+        { value: 'underline', label: t('styleUnderline') },
+      ],
+      settings.highlightStyle,
+      (highlightStyle) => updateSettings({ highlightStyle }),
     ),
+  );
+
+function defaultColorItem(settings, hint) {
+  let current = settings.defaultColor;
+  return settingItem(
+    'tag',
+    t('settingDefaultColor'),
+    hint,
+    liveSwatchPicker(
+      (changed) => (current = changed?.defaultColor ?? current),
+      (defaultColor) => {
+        current = defaultColor;
+        updateSettings({ defaultColor });
+      },
+    ),
+  );
+}
+
+export function popupSettingsPanel(settings, { site = null, siteName = null, siteAppLike = false, siteUnavailable = null, fileAccess = null } = {}) {
+  return panel(
+    toolbarItem(settings),
     site &&
     settingItem(
       'globe',
@@ -77,20 +122,16 @@ export function settingsPanel(settings, { compact = false, site = null, siteName
         { ariaLabel: t('settingSiteTheme') },
       ),
       null,
-      { stacked: compact },
+      { stacked: true },
     ),
-    fileAccess !== null &&
-    settingItem(
-      'folder',
-      t('settingFileAccess'),
-      fileAccess ? t('settingFileAccessOn') : t(fileAccessKeys.off),
-      fileAccess
-        ? h('span', { class: 'badge badge-accent' }, icon('tick', { size: 12 }), t('settingFileAccessAllowed'))
-        : fileAccessButton(),
-      null,
-      { stacked: !fileAccess },
-    ),
-    !compact &&
+    fileAccessItem(fileAccess),
+    styleItem(settings),
+    defaultColorItem(settings, null),
+  );
+}
+
+export function appearancePanel(settings) {
+  return panel(
     settingItem(
       'moon',
       t('settingTheme'),
@@ -102,11 +143,10 @@ export function settingsPanel(settings, { compact = false, site = null, siteName
           { value: 'dark', label: t('themeDark') },
         ],
         normalizeTheme(settings.theme),
-        (theme) => save({ theme }),
+        (theme) => updateSettings({ theme }),
         { ariaLabel: t('settingTheme') },
       ),
     ),
-    !compact &&
     settingItem(
       'sun',
       t('settingPageTheme'),
@@ -119,46 +159,33 @@ export function settingsPanel(settings, { compact = false, site = null, siteName
           { value: 'dark', label: t('themeDark') },
         ],
         normalizePageTheme(settings.pageTheme),
-        (pageTheme) => save({ pageTheme }),
+        (pageTheme) => updateSettings({ pageTheme }),
         { ariaLabel: t('settingPageTheme') },
       ),
     ),
-    settingItem(
-      'underline',
-      t('settingStyle'),
-      null,
-      segmented(
-        [
-          { value: 'background', label: t('styleBackground') },
-          { value: 'underline', label: t('styleUnderline') },
-        ],
-        settings.highlightStyle,
-        (highlightStyle) => save({ highlightStyle }),
-      ),
-    ),
-    !compact &&
     settingItem(
       'globe',
       t('settingPageIcons'),
       t('settingPageIconsHint'),
       toggle(settings.pageIcons !== false, t('settingPageIcons'), (pageIcons) => {
-        save({ pageIcons });
+        updateSettings({ pageIcons });
         if (!pageIcons) clearFavicons().catch((err) => console.error('Annotator: removing page icons failed', err));
       }),
     ),
-    settingItem(
-      'tag',
-      t('settingDefaultColor'),
-      compact ? null : t('settingDefaultColorHint'),
-      liveSwatchPicker(
-        (changed) => (current = changed?.defaultColor ?? current),
-        (defaultColor) => {
-          current = defaultColor;
-          save({ defaultColor });
-        },
-      ),
-    ),
   );
+}
+
+export function highlightingPanel(settings, { fileAccess = null } = {}) {
+  return panel(
+    toolbarItem(settings),
+    styleItem(settings),
+    defaultColorItem(settings, t('settingDefaultColorHint')),
+    fileAccessItem(fileAccess),
+  );
+}
+
+export function citationPanel(settings) {
+  return panel(citationSetting(settings, { save: (patch) => updateSettings(patch), settingItem }));
 }
 
 const COMMANDS = ['highlight', 'highlight-note', 'toggle-panel'];
@@ -256,5 +283,5 @@ export function categoriesPanel(settings, { counts, onChange, onDelete }) {
 }
 
 export function privacyNote() {
-  return notice({ tone: 'accent', iconName: 'shield', title: t('privacyTitle'), text: t('privacyText'), className: 'privacy-note' });
+  return notice({ tone: 'accent', title: t('privacyTitle'), text: t('privacyText'), className: 'privacy-note' });
 }

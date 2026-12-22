@@ -471,7 +471,7 @@ button:focus-visible {
   height: 28px;
   padding: 0 12px;
   border-radius: var(--radius-sm);
-  background: var(--accent);
+  background: var(--accent-fill);
   color: var(--on-accent);
   font-size: 13px;
   font-weight: 600;
@@ -479,7 +479,7 @@ button:focus-visible {
 }
 
 .btn-primary:hover {
-  background: var(--accent-hover);
+  background: var(--accent-fill-hover);
 }
 
 .confirm {

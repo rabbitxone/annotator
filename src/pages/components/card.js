@@ -58,11 +58,13 @@ export function annotationCard(annotation, page, options) {
         type: 'button',
         title: t('actionCopyQuote'),
         'aria-label': t('actionCopyQuote'),
-        onclick: async () => {
-          if (!(await onCopy())) return;
-          button.replaceChildren(icon('tick'));
-          setTimeout(() => button.replaceChildren(icon('copy')), 1500);
-        },
+        'aria-haspopup': 'dialog',
+        'aria-expanded': 'false',
+        onclick: () =>
+          onCopy(button, () => {
+            button.replaceChildren(icon('tick'));
+            setTimeout(() => button.replaceChildren(icon('copy')), 1500);
+          }),
       },
       icon('copy'),
     );

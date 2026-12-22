@@ -1,4 +1,5 @@
 import { isValidCategoryId, sanitizeStoredCategories } from './categories.js';
+import { AUTHOR_FORMATS, citationFields, citationPieces, CITATION_STYLES, DATE_FORMATS, normalizeTemplate, sanitizeSource, TEMPLATE_MAX } from './cite.js';
 import { colorById, getCategories } from './constants.js';
 import { PAGE_THEMES, SITE_THEMES, THEMES } from './theme.js';
 import { normalizeUrl, pageName, siteLabel, sourceOf } from './url.js';
@@ -53,6 +54,8 @@ function cleanAnnotation(raw, now) {
   }
   const originalQuote = str(raw.originalQuote, IMPORT_LIMITS.quote);
   if (originalQuote.trim()) annotation.originalQuote = originalQuote;
+  const source = sanitizeSource(raw.source);
+  if (source) annotation.source = source;
   return annotation;
 }
 
@@ -91,6 +94,14 @@ export function sanitizeBackupSettings(raw) {
   if (isValidCategoryId(raw.defaultColor)) out.defaultColor = raw.defaultColor;
   if (THEMES.includes(raw.theme)) out.theme = raw.theme;
   if (PAGE_THEMES.includes(raw.pageTheme)) out.pageTheme = raw.pageTheme;
+  if (CITATION_STYLES.includes(raw.citationStyle)) out.citationStyle = raw.citationStyle;
+  if (typeof raw.citationTemplate === 'string' && raw.citationTemplate.trim() && raw.citationTemplate.length <= TEMPLATE_MAX) {
+    out.citationTemplate = normalizeTemplate(raw.citationTemplate);
+  }
+  if (DATE_FORMATS.includes(raw.citationDate)) out.citationDate = raw.citationDate;
+  if (AUTHOR_FORMATS.includes(raw.citationAuthor)) out.citationAuthor = raw.citationAuthor;
+  if (typeof raw.citationItalic === 'boolean') out.citationItalic = raw.citationItalic;
+  if (typeof raw.citationNote === 'boolean') out.citationNote = raw.citationNote;
   if (raw.siteRules && typeof raw.siteRules === 'object' && !Array.isArray(raw.siteRules)) {
     out.siteRules = Object.fromEntries(
       Object.entries(raw.siteRules)
@@ -353,10 +364,44 @@ export function toMarkdown(groups, labels = {}, { groupBy = 'page', now = Date.n
   return out.join('\n\n') + '\n';
 }
 
-export function quoteSnippet(annotation, page) {
-  const parts = [blockquote(annotation.quote?.exact ?? '')];
-  if (annotation.note?.trim()) parts.push(safeNote(annotation.note.trim()));
-  return `${parts.join('\n\n')}\n\n— ${mdLink(pageName(page), textFragmentUrl(page.url, annotation.quote?.exact))}\n`;
+export function sourcePieces(annotation, page, { style = 'link', ...options } = {}) {
+  return citationPieces(style, citationFields(annotation, page, options)).map((p) =>
+    p.url ? { ...p, href: style === 'link' && p.url === page.url ? textFragmentUrl(page.url, annotation.quote?.exact) : p.url } : p,
+  );
+}
+
+const escapeHtml = (text) => String(text).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const htmlLines = (text) => escapeHtml(text).replace(/\n/g, '<br>');
+
+export function clipboardSnippet(annotation, page, citation = {}, { part = 'cited', includeNote = false, noteLabel = 'Note' } = {}) {
+  const quote = annotation.quote?.exact ?? '';
+  const note = includeNote && part !== 'source' ? (annotation.note ?? '').trim() : '';
+  const text = [];
+  const html = [];
+  if (part === 'quote') {
+    text.push(quote);
+    html.push(`<p>${htmlLines(quote)}</p>`);
+  } else if (part === 'cited') {
+    const [open, close] = citation.locale?.startsWith('pl') ? ['„', '”'] : ['“', '”'];
+    text.push(`${open}${quote}${close}`);
+    html.push(`<blockquote><p>${htmlLines(quote)}</p></blockquote>`);
+  }
+  if (part !== 'quote') {
+    const pieces = sourcePieces(annotation, page, citation);
+    const link = (citation.style ?? 'link') === 'link';
+    const dash = part === 'cited' ? '— ' : '';
+    text.push(dash + pieces.map((p) => (!p.url ? p.text : link ? `${p.label}\n${p.url}` : p.label)).join(''));
+    const rich = pieces.map((p) => {
+      if (p.url) return `<a href="${escapeHtml(p.href)}">${escapeHtml(p.label)}</a>`;
+      return p.italic ? `<i>${escapeHtml(p.text)}</i>` : escapeHtml(p.text);
+    });
+    html.push(`<p>${dash}${rich.join('')}</p>`);
+  }
+  if (note) {
+    text.push(`${noteLabel}: ${note}`);
+    html.push(`<p>${escapeHtml(noteLabel)}: ${htmlLines(note)}</p>`);
+  }
+  return { text: text.join('\n\n'), html: html.join('') };
 }
 
 export const CSV_SEPARATORS = { comma: ',', semicolon: ';' };

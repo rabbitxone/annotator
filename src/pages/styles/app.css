@@ -13,6 +13,7 @@
 @import './components/notice.css';
 @import './components/empty.css';
 @import './components/menu.css';
+@import '../../shared/copy-menu.css';
 @import './components/dialog.css';
 @import './components/settings.css';
 @import './components/category-editor.css';

@@ -1,4 +1,5 @@
 import isProbablyReaderable from '@mozilla/readability/Readability-readerable.js';
+import { collectTextNodes } from './anchoring.js';
 
 const WIDGET_SELECTOR = [
   'input',
@@ -31,9 +32,24 @@ function elementOf(node) {
   return node?.nodeType === 1 ? node : (node?.parentElement ?? null);
 }
 
+function selectedTextNodes(range) {
+  const root = range.commonAncestorContainer;
+  const { nodes } = collectTextNodes(root.nodeType === 3 ? root.parentElement : root);
+  return nodes
+    .map((entry) => entry.node)
+    .filter((node) => {
+      if (!range.intersectsNode(node)) return false;
+      const from = node === range.startContainer ? range.startOffset : 0;
+      const to = node === range.endContainer ? range.endOffset : node.data.length;
+      return node.data.slice(from, to).trim() !== '';
+    });
+}
+
 export function isSelectionAnnotatable(range) {
   if (range.toString().replace(/\s/g, '').length < MIN_SELECTED_CHARS) return false;
-  for (const node of [range.startContainer, range.endContainer, range.commonAncestorContainer]) {
+  const selected = selectedTextNodes(range);
+  if (selected.length === 0) return false;
+  for (const node of [selected[0], selected[selected.length - 1], range.commonAncestorContainer]) {
     if (elementOf(node)?.closest(WIDGET_SELECTOR)) return false;
   }
   return true;

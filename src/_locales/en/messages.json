@@ -204,6 +204,90 @@
   "styleUnderline": {
     "message": "Underline"
   },
+  "settingCitation": {
+    "message": "Custom citation template"
+  },
+  "settingCitationHint": {
+    "message": "Arrange the fields to build your own citation format"
+  },
+  "citationLink": {
+    "message": "Link"
+  },
+  "citationCustom": {
+    "message": "Custom"
+  },
+  "citationEdit": {
+    "message": "Edit template"
+  },
+  "citationTemplate": {
+    "message": "Citation template"
+  },
+  "citationCard_author": {
+    "message": "Author"
+  },
+  "citationCard_title": {
+    "message": "Title"
+  },
+  "citationCard_site": {
+    "message": "Site"
+  },
+  "citationCard_published": {
+    "message": "Published"
+  },
+  "citationCard_accessed": {
+    "message": "Access date"
+  },
+  "citationCard_url": {
+    "message": "Link"
+  },
+  "citationCardsHint": {
+    "message": "Drag fields to reorder them. Drag out of the box to remove, or in from below to add. Click a field to edit its display style."
+  },
+  "citationDisplayAs": {
+    "message": "Display as"
+  },
+  "citationDragRemove": {
+    "message": "Release to remove"
+  },
+  "citationCardKeys": {
+    "message": "Use arrow keys to move around"
+  },
+  "citationBefore": {
+    "message": "Text before"
+  },
+  "citationAfter": {
+    "message": "Text after"
+  },
+  "citationMoveEarlier": {
+    "message": "Move earlier"
+  },
+  "citationMoveLater": {
+    "message": "Move later"
+  },
+  "citationRemove": {
+    "message": "Remove field"
+  },
+  "citationEmpty": {
+    "message": "Add at least one field."
+  },
+  "citationNoUrl": {
+    "message": "Without the link field, the citation will not lead to the page. Are you sure you don't want to include it?"
+  },
+  "citationSampleTitle": {
+    "message": "How Notes Work"
+  },
+  "citationReset": {
+    "message": "Restore default"
+  },
+  "citationItalic": {
+    "message": "Title in italics"
+  },
+  "citationPreviewFull": {
+    "message": "Page with an author and date"
+  },
+  "citationPreviewBare": {
+    "message": "Page without them"
+  },
   "settingDefaultColor": {
     "message": "Default color"
   },
@@ -252,7 +336,13 @@
     }
   },
   "settingsAppearance": {
-    "message": "Appearance & behavior"
+    "message": "Appearance"
+  },
+  "settingsHighlighting": {
+    "message": "Highlighting"
+  },
+  "settingsCitation": {
+    "message": "Citations"
   },
   "aboutText": {
     "message": "Open source, privacy-focused web annotations"
@@ -297,7 +387,7 @@
     "message": "Copy"
   },
   "actionCopyQuote": {
-    "message": "Copy quote with link"
+    "message": "Copy quote"
   },
   "actionUndo": {
     "message": "Undo"
@@ -345,6 +435,21 @@
   },
   "pageNoteAdd": {
     "message": "Add a note about the whole page"
+  },
+  "copyFormat": {
+    "message": "Source format"
+  },
+  "copyCited": {
+    "message": "Quote with source"
+  },
+  "copyQuoteOnly": {
+    "message": "Quote only"
+  },
+  "copySourceOnly": {
+    "message": "Source only"
+  },
+  "copyWithNote": {
+    "message": "Add my note to the quote"
   },
   "toastCopied": {
     "message": "Copied to clipboard"
@@ -454,7 +559,7 @@
     }
   },
   "whatsNewShort": {
-    "message": "Dark theme."
+    "message": "Copy quotes with a citation."
   },
   "whatsNewDismiss": {
     "message": "Got it"
@@ -1182,7 +1287,13 @@
     "message": "Pin here"
   },
   "whatsNewItem1": {
-    "message": "Dark theme: choose it for the popup and the dashboard, and let the windows on pages match each page, or set it per site."
+    "message": "Quickly copy a citation block into your notes, in APA or MLA format."
+  },
+  "whatsNewItem2": {
+    "message": "…or create your own citation format in Settings → Citations."
+  },
+  "whatsNewItem3": {
+    "message": "The copy menu now includes citation options."
   },
   "cardOriginalLabel": {
     "message": "Originally:"

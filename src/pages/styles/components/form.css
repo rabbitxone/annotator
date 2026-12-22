@@ -90,8 +90,8 @@ textarea.input {
 }
 
 .checkbox:checked {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
 }
 
 .checkbox:checked::after {
@@ -122,8 +122,8 @@ textarea.input {
 }
 
 .radio:checked {
-  border-color: var(--accent);
-  background: var(--accent);
+  border-color: var(--accent-fill);
+  background: var(--accent-fill);
 }
 
 .radio:checked::after {
@@ -180,7 +180,7 @@ textarea.input {
 }
 
 .toggle input:checked + .toggle-track {
-  background: var(--accent);
+  background: var(--accent-fill);
 }
 
 .toggle input:checked + .toggle-track::after {

@@ -1,5 +1,6 @@
 import { categoryForKey } from '../shared/categories.js';
 import { colorById, getCategories } from '../shared/constants.js';
+import { closeCopyMenu, copyMenuOpen } from '../shared/copy-menu.js';
 import { h } from '../shared/dom.js';
 import { relativeTime, t } from '../shared/i18n.js';
 import { icon } from '../shared/icons.js';
@@ -7,6 +8,7 @@ import { keysNode } from '../shared/keys.js';
 import { markdownHelp } from '../shared/markdown-help.js';
 import { injectStyle } from '../shared/inject-style.js';
 import { installTooltips } from '../shared/tooltip.js';
+import copyMenuCss from '../shared/copy-menu.css';
 import markdownHelpCss from '../shared/markdown-help.css';
 import scrollbarCss from '../shared/scrollbar.css';
 import tokensCss from '../shared/tokens.css';
@@ -109,7 +111,7 @@ export function createUi(handlers) {
     }
     shadow = host.attachShadow({ mode: 'closed' });
     if (theme) host.setAttribute('data-annotator-theme', theme);
-    injectStyle(shadow, tokensCss + scrollbarCss + markdownHelpCss + uiCss);
+    injectStyle(shadow, tokensCss + scrollbarCss + markdownHelpCss + copyMenuCss + uiCss);
     installTooltips(shadow, { topLayer: false });
     for (const type of ['keydown', 'keyup', 'keypress']) {
       host.addEventListener(type, (e) => e.stopPropagation());
@@ -511,15 +513,17 @@ export function createUi(handlers) {
         type: 'button',
         title: t('actionCopyQuote'),
         'aria-label': t('actionCopyQuote'),
-        onclick: async () => {
-          if (!(await handlers.onCopy(annotation.id))) return;
-          copyBtn.replaceChildren(icon('tick', { size: 16 }));
-          copyBtn.title = t('toastCopied');
-          setTimeout(() => {
-            copyBtn.replaceChildren(icon('copy', { size: 16 }));
-            copyBtn.title = t('actionCopyQuote');
-          }, 1500);
-        },
+        'aria-haspopup': 'dialog',
+        'aria-expanded': 'false',
+        onclick: () =>
+          handlers.onCopy(annotation.id, copyBtn, note.value, () => {
+            copyBtn.replaceChildren(icon('tick', { size: 16 }));
+            copyBtn.title = t('toastCopied');
+            setTimeout(() => {
+              copyBtn.replaceChildren(icon('copy', { size: 16 }));
+              copyBtn.title = t('actionCopyQuote');
+            }, 1500);
+          }),
       },
       icon('copy', { size: 16 }),
     );
@@ -810,6 +814,11 @@ export function createUi(handlers) {
     }
 
     function handleKey(e) {
+      if (copyMenuOpen()) {
+        if (e.key !== 'Escape') return false;
+        closeCopyMenu();
+        return true;
+      }
       if (e.key === 'Escape') {
         if (confirmation()) stopAsking();
         else if (lostSheet()) closeLostSheet();
@@ -845,6 +854,7 @@ export function createUi(handlers) {
       framed: true,
       handleKey,
       onClose: ({ save }) => {
+        closeCopyMenu();
         handlers.onPopoverClose(annotation.id);
         if (save && note.value !== original) handlers.onNoteSave(annotation.id, note.value);
       },

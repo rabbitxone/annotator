@@ -1,5 +1,6 @@
 import { api } from './api.js';
 import { DEFAULT_SETTINGS, PAGE_KEY_PREFIX, SCHEMA_VERSION } from './constants.js';
+import { normalizeCitationStyle } from './cite.js';
 import { mergePage } from './exchange.js';
 import { migrateLegacy } from './migrate.js';
 import { normalizePageTheme, normalizeSiteTheme, normalizeTheme } from './theme.js';
@@ -245,7 +246,8 @@ export async function relocatePages(moves) {
   for (const { from, to } of moves) {
     const page = all[pageKey(from)];
     if (!page || !Array.isArray(page.annotations)) continue;
-    const incoming = { ...page, url: to };
+    const annotations = page.annotations.map((a) => (a.source?.url === from ? { ...a, source: { ...a.source, url: to } } : a));
+    const incoming = { ...page, url: to, annotations };
     const existing = writes[pageKey(to)] ?? (leaving.has(pageKey(to)) ? null : validPage(all[pageKey(to)]));
     if (existing) merged++;
     writes[pageKey(to)] = existing ? mergePage(existing, incoming).page : incoming;
@@ -296,6 +298,11 @@ export async function importPages(pages) {
   return { added, updated };
 }
 
+export function onlyCitationChanged(before, after) {
+  const rest = (settings) => JSON.stringify(Object.entries(settings ?? {}).filter(([key]) => !key.startsWith('citation')));
+  return !!before && rest(before) === rest(after);
+}
+
 function withDefaults(stored) {
   const settings = { ...DEFAULT_SETTINGS };
   for (const key of Object.keys(DEFAULT_SETTINGS)) {
@@ -303,6 +310,7 @@ function withDefaults(stored) {
   }
   settings.theme = normalizeTheme(settings.theme);
   settings.pageTheme = normalizePageTheme(settings.pageTheme);
+  settings.citationStyle = normalizeCitationStyle(settings.citationStyle);
   const themes = settings.siteThemes;
   settings.siteThemes = themes && typeof themes === 'object' && !Array.isArray(themes) ? themes : {};
   return settings;
@@ -313,10 +321,16 @@ export async function getSettings() {
   return withDefaults(settings);
 }
 
-export async function updateSettings(patch) {
-  const next = { ...(await getSettings()), ...patch };
-  await storage().set({ settings: next });
-  return next;
+let settingsQueue = Promise.resolve();
+export function updateSettings(patch) {
+  const run = settingsQueue.then(async () => {
+    const current = await getSettings();
+    const next = { ...current, ...(typeof patch === 'function' ? patch(current) : patch) };
+    await storage().set({ settings: next });
+    return next;
+  });
+  settingsQueue = run.catch(() => {});
+  return run;
 }
 
 export const siteRuleOf = (settings, host) => {
@@ -324,20 +338,22 @@ export const siteRuleOf = (settings, host) => {
   return rules && Object.hasOwn(rules, host) ? rules[host] : undefined;
 };
 
-export async function setSiteRule(host, rule) {
-  const { siteRules } = await getSettings();
-  const next = new Map(Object.entries(siteRules ?? {}));
-  if (rule === 'always' || rule === 'never') next.set(host, rule);
-  else next.delete(host);
-  return updateSettings({ siteRules: Object.fromEntries(next) });
+export function setSiteRule(host, rule) {
+  return updateSettings(({ siteRules }) => {
+    const next = new Map(Object.entries(siteRules ?? {}));
+    if (rule === 'always' || rule === 'never') next.set(host, rule);
+    else next.delete(host);
+    return { siteRules: Object.fromEntries(next) };
+  });
 }
 
-export async function setSiteTheme(host, theme) {
-  const { siteThemes } = await getSettings();
-  const next = new Map(Object.entries(siteThemes ?? {}));
-  if (normalizeSiteTheme(theme)) next.set(host, theme);
-  else next.delete(host);
-  return updateSettings({ siteThemes: Object.fromEntries(next) });
+export function setSiteTheme(host, theme) {
+  return updateSettings(({ siteThemes }) => {
+    const next = new Map(Object.entries(siteThemes ?? {}));
+    if (normalizeSiteTheme(theme)) next.set(host, theme);
+    else next.delete(host);
+    return { siteThemes: Object.fromEntries(next) };
+  });
 }
 
 export function onStoreChange(listener) {

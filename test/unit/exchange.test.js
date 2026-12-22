@@ -12,7 +12,7 @@ import {
   mergePage,
   pagesFromGroups,
   parseBackup,
-  quoteSnippet,
+  clipboardSnippet,
   textFragmentUrl,
   toCsv,
   toMarkdown,
@@ -153,10 +153,10 @@ test('escapeMarkdown neutralizes inline and block syntax in quoted text', () => 
   assert.equal(escapeMarkdown('plain 3-4 text'), 'plain 3-4 text');
 });
 
-test('quote snippet escapes the quote and links to the text', () => {
+test('a copied quote keeps its text and links to it', () => {
   assert.equal(
-    quoteSnippet(annotation('9', { quote: { exact: 'a*b' } }), page('https://a.com/', [])),
-    '> a\\*b\n\n— [Title](https://a.com/#:~:text=a*b)\n',
+    clipboardSnippet(annotation('9', { quote: { exact: 'a*b' } }), page('https://a.com/', []), { locale: 'pl' }).text,
+    '„a*b”\n\n— Title\nhttps://a.com/',
   );
 });
 

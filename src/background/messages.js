@@ -34,6 +34,9 @@ export function handleMessage(message, sender, sendResponse, deps) {
       if (!topFrame || !deps.faviconSupported() || typeof message.url !== 'string') return false;
       deps.saveFavicon({ url: message.url }, sender.tab).catch((err) => console.warn('Annotator: saving the page icon failed', err));
       return false;
+    case 'open-template':
+      if (topFrame) deps.openTemplate();
+      return false;
     case 'open-and-go':
       if (!fromExtensionPage(sender, deps) || typeof message.url !== 'string' || !isId(message.id)) return false;
       deps.openAndGo(message.url, message.id).then(

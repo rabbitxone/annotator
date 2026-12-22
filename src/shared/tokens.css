@@ -23,6 +23,8 @@
   --accent-hover: #086428;
   --accent-soft: #e7f4ea;
   --accent-on-soft: #0b6d2c;
+  --accent-fill: var(--accent);
+  --accent-fill-hover: var(--accent-hover);
   --on-accent: #ffffff;
   --ring: rgba(1, 173, 53, 0.28);
 
@@ -74,6 +76,8 @@
   --accent-hover: #21b951;
   --accent-soft: #16261b;
   --accent-on-soft: #5fcb83;
+  --accent-fill: #0b7a31;
+  --accent-fill-hover: #0e8a39;
   --on-accent: #ffffff;
   --ring: rgba(1, 173, 53, 0.42);
 
@@ -91,6 +95,8 @@
   --inverse: #ece7df;
   --on-inverse: #1d1b19;
   --inverse-accent: #0b7a31;
+  --inverse-danger: #d93a45;
+  --inverse-danger-hover: #bf2c37;
   --backdrop: rgba(0, 0, 0, 0.6);
   --scrim: rgba(27, 25, 23, 0.74);
   --swatch-edge: rgba(255, 255, 255, 0.16);

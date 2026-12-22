@@ -1,5 +1,4 @@
-import { copyText } from '../../shared/clipboard.js';
-import { quoteSnippet } from '../../shared/exchange.js';
+import { openCopy } from '../components/copy.js';
 import { updateAnnotation } from '../../shared/store.js';
 import { annotationMatches } from '../../shared/search.js';
 import { confirmAndDelete } from '../components/actions.js';
@@ -51,7 +50,7 @@ export function card(annotation, page, extra) {
     query: state.query,
     onSave: (patch) => updateAnnotation(page.url, annotation.id, patch),
     onDelete: () => confirmAndDelete([{ annotation, page }]),
-    onCopy: () => copyText(quoteSnippet(annotation, page)),
+    onCopy: (anchor, onCopied) => openCopy(anchor, { annotation, page, settings: state.settings, onCopied }),
     onEditingChange: setEditing,
     ...extra,
   });

@@ -86,6 +86,12 @@ export const DEFAULT_SETTINGS = {
   pageIcons: true,
   theme: 'system',
   pageTheme: 'auto',
+  citationStyle: 'link',
+  citationTemplate: '',
+  citationDate: 'iso',
+  citationAuthor: 'full',
+  citationItalic: true,
+  citationNote: false,
   siteThemes: {},
   siteRules: {},
 };
