@@ -106,7 +106,7 @@ export function createPanel({ shadowRoot, handlers }) {
 
   function itemBody(annotation) {
     const note = annotation.note?.trim()
-      ? h('div', { class: 'panel-md', onclick: (e) => e.target.closest('a') && e.stopPropagation() }, renderMarkdown(annotation.note))
+      ? h('div', { class: 'panel-md', onclick: (e) => e.target.closest('a') && e.stopPropagation() }, renderMarkdown(annotation.note, { conceal: true }))
       : null;
     return [h('p', { class: 'panel-quote' }, annotation.quote?.exact ?? ''), note];
   }

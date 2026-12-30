@@ -1,3 +1,4 @@
+import { concealed } from './conceal.js';
 import { h } from './dom.js';
 import { injectStyle } from './inject-style.js';
 import { shortcutNode } from './keys.js';
@@ -9,7 +10,7 @@ const GAP = 6;
 const EDGE = 8;
 
 // `data-tip-keys="mod+Enter"` shows keys next to the text; "Y|1" means either key.
-export function installTooltips(root = document, { topLayer = true } = {}) {
+export function installTooltips(root = document, { topLayer = true, conceal = false } = {}) {
   injectStyle(root, tooltipCss);
 
   let tip = null;
@@ -76,7 +77,7 @@ export function installTooltips(root = document, { topLayer = true } = {}) {
     tip = h(
       'div',
       { class: 'tooltip', role: 'tooltip', popover: topLayer ? 'manual' : null },
-      h('span', null, anchor.dataset.tip),
+      conceal ? concealed(anchor.dataset.tip) : h('span', null, anchor.dataset.tip),
       keys.length > 0 && h('span', { class: 'tooltip-keys' }, keys.map((k) => shortcutNode(k, { className: 'tooltip-kbd', size: 11 }))),
     );
     // Inside a modal dialog, only the dialog's own subtree is above the backdrop

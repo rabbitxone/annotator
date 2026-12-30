@@ -1,3 +1,4 @@
+import { concealed } from './conceal.js';
 import { h } from './dom.js';
 import { hitRanges } from './search.js';
 
@@ -104,30 +105,39 @@ export function parseMarkdown(text) {
   return blocks;
 }
 
-function renderInline(tokens) {
+const plainText = (tokens) => tokens.map((token) => token.text ?? plainText(token.children ?? [])).join('');
+
+function renderInline(tokens, conceal) {
+  const text = (value) => (conceal ? concealed(value) : value);
   return tokens.map((token) => {
     switch (token.type) {
       case 'code':
-        return h('code', null, token.text);
+        return h('code', null, text(token.text));
       case 'strong':
-        return h('strong', null, renderInline(token.children));
+        return h('strong', null, renderInline(token.children, conceal));
       case 'em':
-        return h('em', null, renderInline(token.children));
+        return h('em', null, renderInline(token.children, conceal));
       case 'link':
-        return h('a', { href: token.href, title: token.href, target: '_blank', rel: 'noopener noreferrer' }, renderInline(token.children));
+        return h(
+          'a',
+          { href: token.href, title: token.href, target: '_blank', rel: 'noopener noreferrer', 'aria-label': conceal ? plainText(token.children) : null },
+          renderInline(token.children, conceal),
+        );
       default:
-        return token.text;
+        return text(token.text);
     }
   });
 }
 
-export function renderMarkdown(text) {
+// `conceal` is for UI shown on web pages: see conceal.js.
+export function renderMarkdown(text, { conceal = false } = {}) {
+  const inline = (tokens) => renderInline(tokens, conceal);
   const fragment = document.createDocumentFragment();
   for (const block of parseMarkdown(text)) {
     if (block.type === 'p') {
-      fragment.append(h('p', null, block.lines.flatMap((line, i) => (i ? [h('br'), ...renderInline(line)] : renderInline(line)))));
+      fragment.append(h('p', null, block.lines.flatMap((line, i) => (i ? [h('br'), ...inline(line)] : inline(line)))));
     } else {
-      fragment.append(h(block.type, null, block.items.map((item) => h('li', null, renderInline(item)))));
+      fragment.append(h(block.type, null, block.items.map((item) => h('li', null, inline(item)))));
     }
   }
   return fragment;

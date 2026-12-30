@@ -1,5 +1,6 @@
 import { categoryForKey } from '../shared/categories.js';
 import { colorById, getCategories } from '../shared/constants.js';
+import { CONCEAL_CSS, concealed } from '../shared/conceal.js';
 import { closeCopyMenu, copyMenuOpen } from '../shared/copy-menu.js';
 import { h } from '../shared/dom.js';
 import { relativeTime, t } from '../shared/i18n.js';
@@ -111,8 +112,8 @@ export function createUi(handlers) {
     }
     shadow = host.attachShadow({ mode: 'closed' });
     if (theme) host.setAttribute('data-annotator-theme', theme);
-    injectStyle(shadow, tokensCss + scrollbarCss + markdownHelpCss + copyMenuCss + uiCss);
-    installTooltips(shadow, { topLayer: false });
+    injectStyle(shadow, tokensCss + scrollbarCss + markdownHelpCss + copyMenuCss + uiCss + CONCEAL_CSS);
+    installTooltips(shadow, { topLayer: false, conceal: true });
     for (const type of ['keydown', 'keyup', 'keypress']) {
       host.addEventListener(type, (e) => e.stopPropagation());
     }
@@ -694,7 +695,7 @@ export function createUi(handlers) {
             'span',
             { class: 'lost-row-text' },
             h('span', { class: 'lost-row-quote' }, a.quote?.exact ?? ''),
-            a.note?.trim() && h('span', { class: 'lost-row-note' }, a.note.trim()),
+            a.note?.trim() && concealed(a.note.trim(), { class: 'lost-row-note' }),
           ),
         );
         return { id: a.id, el };
