@@ -4,7 +4,7 @@
 
 Please report security issues privately through GitHub's
 [private vulnerability reporting](https://github.com/rabbitxone/annotator/security/advisories/new)
-or by e-mail to browsers@rabbitone.com. Please don't open a public issue for a vulnerability.
+or by e-mail to browsers@rabbitxone.com. Please don't open a public issue for a vulnerability.
 
 You can expect a reply within a few days. Fixes ship in the next release of the extension, and credit is given
 in the release notes if you want it.
